@@ -17,13 +17,9 @@ import android.widget.ViewAnimator
 import android.widget.inline.InlineContentView
 import androidx.annotation.Keep
 import androidx.annotation.RequiresApi
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.osfans.trime.R
 import com.osfans.trime.core.Candidates
-import com.osfans.trime.core.RimeMessage
-import com.osfans.trime.daemon.RimeConnection
-import com.osfans.trime.daemon.launchOnReady
 import com.osfans.trime.data.clip.ClipboardEntity
 import com.osfans.trime.data.clip.ClipboardHelper
 import com.osfans.trime.data.prefs.AppPrefs
@@ -69,7 +65,6 @@ class InputBarDelegate(override val di: DI) :
     private val navigator: InputNavigator by instance()
     private val commonKeyboardActionListener: CommonKeyboardActionListener by instance()
     private val candidate: CompactCandidateDelegate by instance()
-    private val rime: RimeConnection by instance()
 
     val themedHeight = theme.style.run { candidateViewHeight + commentHeight }
 
@@ -148,12 +143,6 @@ class InputBarDelegate(override val di: DI) :
             hideKeyboardButton.apply {
                 setOnClickListener { service.requestHideSelf(0) }
                 onSwipe = swipeDownHideKeyboardCallback
-            }
-            floatingToggleButton.apply {
-                contentDescription = context.getString(R.string.floating_keyboard_float)
-                setOnClickListener {
-                    service.requestFloatingMode(!service.isFloatingKeyboardActive)
-                }
             }
             clipboardUi.suggestionView.apply {
                 setOnClickListener {
@@ -246,12 +235,7 @@ class InputBarDelegate(override val di: DI) :
 
             evalAlwaysUiState()
             ClipboardHelper.addOnUpdateListener(onClipboardUpdateListener)
-            syncToolbarOptionStates()
         }
-    }
-
-    fun setFloatingActive(active: Boolean) {
-        alwaysUi.setFloatingActive(active)
     }
 
     /** Restyles the bar after a scheme switch without rebuilding its views. */
@@ -348,27 +332,5 @@ class InputBarDelegate(override val di: DI) :
         suggestion.inflate(context, suggestionSize, directExecutor) { v ->
             c.resume(v)
         }
-    }
-
-    /**
-     * Seed the toolbar toggle buttons with the current value of their rime
-     * options. Rime access stays here in the delegate: the buttons themselves
-     * are pure views and only react to [updateButtonsStyle].
-     */
-    private fun syncToolbarOptionStates() {
-        val options = alwaysUi.toggleOptions()
-        if (options.isEmpty()) return
-        rime.launchOnReady { api ->
-            val states = options.associateWith { api.getRuntimeOption(it) }
-            ContextCompat.getMainExecutor(context).execute {
-                states.forEach { (option, enabled) ->
-                    alwaysUi.updateButtonsStyle(option, enabled)
-                }
-            }
-        }
-    }
-
-    override fun onRimeOptionUpdated(value: RimeMessage.OptionMessage.Data) {
-        alwaysUi.updateButtonsStyle(value.option, value.value)
     }
 }

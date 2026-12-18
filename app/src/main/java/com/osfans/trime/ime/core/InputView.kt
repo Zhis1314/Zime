@@ -421,7 +421,6 @@ class InputView(
     private fun updateKeyboardSize() {
         floatingKeyboard.updatePreeditParent()
         applyFloatingChrome()
-        inputBar.setFloatingActive(floatingKeyboard.isActive)
         floatingKeyboard.applyFloatingCollapsedState()
         if (floatingKeyboard.isActive) {
             floatingKeyboard.applyFloatingGeometry()
