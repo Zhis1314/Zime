@@ -467,8 +467,10 @@ obj/
 # End of https://www.toptal.com/developers/gitignore/api/android,androidstudio,java,kotlin,windows,linux,macos,c++,cmake,vim,intellij+all,c
 
 ### Custom ###
-# Keystore
+# Keystore / secrets
 keystore.properties
+Build_Key.txt
+PAT.txt
 
 # Project
 app/src/main/assets/checksums.json
