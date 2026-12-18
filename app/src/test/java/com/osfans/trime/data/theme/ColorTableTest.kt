@@ -146,7 +146,7 @@ class ColorTableTest :
                 }
             }
 
-            for (themeName in listOf("trime.yaml", "tongwenfeng.trime.yaml")) {
+            for (themeName in listOf("tongwenfeng.trime.yaml")) {
                 val theme = ThemeTestSupport.decodeBuiltinTheme(themeName)
                 When("the theme $themeName is loaded") {
                     for ((id, colors) in theme.presetColorSchemes) {
@@ -166,9 +166,9 @@ class ColorTableTest :
                 }
             }
         }
-        Given("candidate_border_color, which UI code requests but the built-in themes never define") {
+        Given("candidate_border_color, which UI code requests but the built-in theme never defines") {
             When("a built-in theme is resolved") {
-                val theme = ThemeTestSupport.decodeBuiltinTheme("trime.yaml")
+                val theme = ThemeTestSupport.decodeBuiltinTheme("tongwenfeng.trime.yaml")
                 val colors = theme.presetColorSchemes.values.first()
                 val table = ColorTable.resolve(colors, theme.fallbackColors, parseHex)
                 Then("the key is reported unresolved and resolves to None") {
@@ -178,29 +178,22 @@ class ColorTableTest :
             }
         }
 
-        Given("the standard theme and all its shipped palettes") {
+        Given("the standard theme and its scheme") {
             val theme = ThemeTestSupport.decodeBuiltinTheme("tongwenfeng.trime.yaml")
             val firstKey = theme.presetKeyboards.getValue("default").keys.first()
 
-            Then("Google+ and tantsing leave missing aliases unresolved and expose usable generic colors") {
+            Then("the default scheme defines the key background aliases the keyboards use") {
                 firstKey.keyBackColor shouldBe "bh1"
                 firstKey.keyTextColor shouldBe "th1"
-                val expected = mapOf(
-                    "google_plus" to (0xffffffff.toInt() to 0xffdd4b39.toInt()),
-                    "tantsing" to (0xffe3e3e3.toInt() to 0xff000000.toInt()),
-                )
-                for ((id, pair) in expected) {
-                    withClue(id) {
-                        val scheme = theme.presetColorSchemes.getValue(id)
-                        val table = ColorTable.resolve(scheme, theme.fallbackColors, parseHex)
-                        for (alias in listOf(firstKey.keyBackColor, firstKey.keyTextColor)) {
-                            ColorTable.resolveRaw(alias, scheme, theme.fallbackColors).shouldBeNull()
-                            ColorTable.parseValue(alias, parseHex) shouldBe ColorTable.Value.None
-                        }
-                        table[ColorKey.KEY_BACK_COLOR] shouldBe ColorTable.Value.Color(pair.first)
-                        table[ColorKey.KEY_TEXT_COLOR] shouldBe ColorTable.Value.Color(pair.second)
-                    }
+                val scheme = theme.presetColorSchemes.getValue("default")
+                val table = ColorTable.resolve(scheme, theme.fallbackColors, parseHex)
+                for (alias in listOf(firstKey.keyBackColor, firstKey.keyTextColor)) {
+                    ColorTable.resolveRaw(alias, scheme, theme.fallbackColors) shouldBe scheme[alias]
                 }
+                table[ColorKey.KEY_BACK_COLOR] shouldBe
+                    ColorTable.Value.Color(0xffffffff.toInt())
+                table[ColorKey.KEY_TEXT_COLOR] shouldBe
+                    ColorTable.Value.Color(0xff000000.toInt())
             }
 
             Then("every palette preserves explicit key backgrounds and leaves absent aliases available for fallback") {

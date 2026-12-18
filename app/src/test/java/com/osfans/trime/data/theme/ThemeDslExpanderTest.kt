@@ -13,7 +13,6 @@ import com.osfans.trime.util.string
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
-import java.io.File
 
 class ThemeDslExpanderTest :
     BehaviorSpec({
@@ -225,21 +224,6 @@ class ThemeDslExpanderTest :
                 val merged = sequence[0].mapping!!
                 merged.pairs["v"]!!.string shouldBe "1"
                 merged.pairs["extra"]!!.string shouldBe "2"
-            }
-        }
-
-        Given("the built-in trime.yaml") {
-            val file = File("src/main/assets/shared/trime.yaml")
-            val expanded = ThemeDslExpander.expand("trime", ThemeTestSupport.yaml.parseToYamlNode(file.readText())) { null }
-
-            Then("the 'letter' keyboard inherits the default keyboard") {
-                val keyboards = expanded.pairs!!["preset_keyboards"]!!.mapping!!
-                val default = keyboards.pairs["default"]!!.mapping!!
-                val letter = keyboards.pairs["letter"]!!.mapping!!
-                letter.pairs["ascii_mode"]!!.string shouldBe "1"
-                letter.pairs["keys"] shouldBe default.pairs["keys"]
-                letter.pairs["name"] shouldBe default.pairs["name"]
-                letter.pairs["height"] shouldBe default.pairs["height"]
             }
         }
     })

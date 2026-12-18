@@ -17,7 +17,7 @@ import io.kotest.matchers.shouldBe
  */
 class KeyActionTest :
     BehaviorSpec({
-        val presetKeys = ThemeTestSupport.decodeBuiltinTheme("trime.yaml").presetKeys
+        val presetKeys = ThemeTestSupport.decodeBuiltinTheme("tongwenfeng.trime.yaml").presetKeys
 
         fun plain(token: String) = KeyAction(KeyActionToken.Plain(token), presetKeys)
 
@@ -48,11 +48,11 @@ class KeyActionTest :
                     action.command shouldBe ""
                 }
             }
-            `when`("the preset is a modifier key itself") {
+            `when`("the preset is a modifier key itself with a shift-lock mode") {
                 then("the shift-lock mode is applied and the mask reported") {
-                    val action = plain("Shift_L")
+                    val action = plain("Shift_L3")
                     action.code shouldBe KeyEvent.KEYCODE_SHIFT_LEFT
-                    action.shiftLock shouldBe "ascii_long"
+                    action.shiftLock shouldBe "click"
                     action.modifierKeyOnMask shouldBe KeyEvent.META_SHIFT_ON
                 }
             }
@@ -64,10 +64,10 @@ class KeyActionTest :
             }
             `when`("the preset only simulates a key sequence") {
                 then("no key code is set but the text is kept") {
-                    val action = plain("Clear")
+                    val action = plain("x1")
                     action.code shouldBe 0
                     action.command shouldBe ""
-                    action.text shouldBe "{Control+a}{BackSpace}"
+                    action.text shouldBe "{Home}{Right}{Right}"
                 }
             }
         }

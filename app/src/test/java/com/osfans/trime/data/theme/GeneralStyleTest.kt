@@ -16,14 +16,14 @@ import io.kotest.matchers.shouldBe
 import kotlinx.serialization.SerializationException
 
 /**
- * GeneralStyle decode baseline: field-level values from the built-in trime.yaml
+ * GeneralStyle decode baseline: field-level values from the built-in theme
  * (golden values taken from the file itself), and graceful fallback to defaults
  * for malformed values (empty / wrong types / unknown enums) in incorrect.yaml.
  */
 class GeneralStyleTest :
     BehaviorSpec({
-        Given("the built-in trime.yaml") {
-            val theme = ThemeTestSupport.decodeBuiltinTheme("trime.yaml")
+        Given("the built-in tongwenfeng.trime.yaml") {
+            val theme = ThemeTestSupport.decodeBuiltinTheme("tongwenfeng.trime.yaml")
 
             When("its style section is decoded") {
                 val style = theme.style
@@ -32,22 +32,20 @@ class GeneralStyleTest :
                     style.autoCaps shouldBe false
                     style.candidatePadding shouldBe 5
                     style.candidateSpacing shouldBe 0f
-                    style.candidateTextSize shouldBe 22f
+                    style.candidateTextSize shouldBe 18f
                     style.candidateTextVerticalBias shouldBe 1f
                     style.candidateViewHeight shouldBe 28
                     style.commentHeight shouldBe 12
                     style.commentPosition shouldBe GeneralStyle.CommentPosition.RIGHT
                     style.commentTextSize shouldBe 10f
-                    style.horizontalGap shouldBe 1
-                    style.keyHeight shouldBe 44
-                    style.keyLongTextSize shouldBe 14f
-                    style.keyTextSize shouldBe 22f
+                    style.horizontalGap shouldBe 4
+                    style.keyHeight shouldBe 48
+                    style.keyLongTextSize shouldBe 16f
+                    style.keyTextSize shouldBe 24f
                     style.keyWidth shouldBe 10f
                     style.labelTextSize shouldBe 22f
                     style.keyboardHeight shouldBe 250
                     style.keyboardHeightLand shouldBe 200
-                    style.keyboardPaddingRight shouldBe 40
-                    style.keyboardPaddingLand shouldBe 40
                 }
 
                 Then("fonts declared as a single scalar decode to a single element") {
@@ -56,7 +54,7 @@ class GeneralStyleTest :
                 }
 
                 Then("theme header is decoded") {
-                    theme.name shouldBe "預設"
+                    theme.name shouldBe "标准"
                 }
             }
         }

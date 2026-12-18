@@ -87,11 +87,12 @@ object ThemeManager {
             is ThemeLoader.ThemeLoadResult.Failure -> Timber.w(result.error)
         }
 
-        if (id != "trime") {
-            when (val result = ThemeLoader.loadTheme("trime")) {
+        val defaultTheme = ThemePrefs.DEFAULT_THEME
+        if (id != defaultTheme) {
+            when (val result = ThemeLoader.loadTheme(defaultTheme)) {
                 is ThemeLoader.ThemeLoadResult.Success -> {
-                    Timber.w("Theme '$id' is unavailable, fallback to default theme 'trime'")
-                    return ResolvedTheme("trime", result.theme, result.findings)
+                    Timber.w("Theme '$id' is unavailable, fallback to default theme '$defaultTheme'")
+                    return ResolvedTheme(defaultTheme, result.theme, result.findings)
                 }
 
                 is ThemeLoader.ThemeLoadResult.Failure -> Timber.w(result.error)

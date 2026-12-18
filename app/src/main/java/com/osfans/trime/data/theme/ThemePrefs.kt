@@ -19,7 +19,7 @@ class ThemePrefs(
         string(
             R.string.selected_theme,
             SELECTED_THEME,
-            "trime",
+            DEFAULT_THEME,
             R.string.selected_theme_summary,
         )
 
@@ -65,6 +65,8 @@ class ThemePrefs(
         )
 
     companion object {
+        /** The only shipped theme; see [com.osfans.trime.data.theme.ThemeManager.getAllThemes]. */
+        const val DEFAULT_THEME = "tongwenfeng"
         const val SELECTED_THEME = "selected_theme"
         const val NORMAL_MODE_COLOR = "normal_mode_color"
         const val FOLLOW_SYSTEM_DAY_NIGHT = "follow_system_day_night"

@@ -191,7 +191,7 @@ object ThemeLoader {
     /**
      * Applies the librime auto-patch convention: unless the root already has an
      * explicit `__patch`, the `patch` node of `<id>.custom.yaml` is applied on
-     * top of the resource. Reads `trime.yaml` source files (user data first,
+     * top of the resource. Reads `*trime.yaml` source files (user data first,
      * then shared data) the same way librime resolves resources.
      *
      * @param findSource source file of a resource id; the data dirs by default.

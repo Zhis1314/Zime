@@ -6,19 +6,16 @@
 package com.osfans.trime.data.theme
 
 import com.osfans.trime.data.theme.model.KeyActionToken
-import com.osfans.trime.data.theme.model.TextKeyboard
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.maps.shouldContainKey
 import io.kotest.matchers.shouldBe
 
 /**
- * Golden tests for the shipped themes: parse + decode, key fields compared against the
- * source files value by value.
+ * Golden tests for the shipped theme: parse + decode, key fields compared against the
+ * source file value by value.
  *
- * - tongwenfeng.trime.yaml: no librime DSL; decodes as-is, covering anchors/aliases
- *   (style values via `*hgap`/`*jpgd4`/...) and flow mappings (`preset_keys`/`keys`).
- * - trime.yaml: two `__include` entries (librime DSL), expanded by [ThemeDslExpander] before
- *   decoding: `letter` inherits /preset_keyboards/default, `scj6` is a copy of cangjie5.
+ * tongwenfeng.trime.yaml: no librime DSL; decodes as-is, covering anchors/aliases
+ * (style values via `*hgap`/`*jpgd4`/...) and flow mappings (`preset_keys`/`keys`).
  */
 class ThemeGoldenTest :
     BehaviorSpec({
@@ -80,11 +77,10 @@ class ThemeGoldenTest :
                     firstKey.keyTextColor shouldBe "th1"
                 }
 
-                Then("all 46 color schemes are decoded, with the default scheme intact") {
-                    theme.presetColorSchemes.size shouldBe 46
-                    val defaultScheme = theme.presetColorSchemes.entries.first { it.key == "default" }
-                    defaultScheme.value["name"] shouldBe "标准配色！"
-                    defaultScheme.value["dark_scheme"] shouldBe "steam"
+                Then("the only color scheme is the standard one") {
+                    theme.presetColorSchemes.size shouldBe 1
+                    val defaultScheme = theme.presetColorSchemes.getValue("default")
+                    defaultScheme["name"] shouldBe "标准配色！"
                 }
 
                 Then("fallback colors override table is decoded") {
@@ -96,61 +92,6 @@ class ThemeGoldenTest :
                     val brightnessDown = theme.presetKeys.getValue("BRIGHTNESS_DOWN")
                     brightnessDown.label shouldBe "亮度-"
                     brightnessDown.send shouldBe "BRIGHTNESS_DOWN"
-                }
-            }
-        }
-
-        Given("the built-in trime.yaml (with its two __include entries expanded)") {
-            val theme = ThemeTestSupport.decodeBuiltinTheme("trime.yaml")
-
-            When("the whole file is decoded") {
-                Then("color schemes and preset keys are decoded") {
-                    theme.presetColorSchemes.size shouldBe 37
-                    theme.presetKeys.size shouldBe 106
-                    val brightnessDown = theme.presetKeys.getValue("BRIGHTNESS_DOWN")
-                    brightnessDown.label shouldBe "亮度-"
-                    brightnessDown.send shouldBe "BRIGHTNESS_DOWN"
-                }
-
-                Then("all 18 plain keyboards are decoded with their keys") {
-                    theme.presetKeyboards.size shouldBe 18
-                    theme.presetKeyboards shouldContainKey "default"
-                    theme.presetKeyboards shouldContainKey "qwerty0"
-                    theme.presetKeyboards shouldContainKey "cangjie5"
-                    theme.presetKeyboards shouldContainKey "array30"
-
-                    val default = theme.presetKeyboards.getValue("default")
-                    default.name shouldBe "預設40鍵"
-                    default.width shouldBe 10f
-                    default.height shouldBe 44f
-                    default.lock shouldBe true
-                    default.asciiMode shouldBe 0
-                    default.keys.size shouldBe 47
-                    default.keys.first().click shouldBe
-                        KeyActionToken.Plain("1")
-                    default.keys.first().longClick shouldBe
-                        KeyActionToken.Plain("!")
-
-                    val qwerty0 = theme.presetKeyboards.getValue("qwerty0")
-                    qwerty0.labelTransform shouldBe TextKeyboard.LabelTransform.UPPERCASE
-                }
-
-                Then("the __include 'letter' keyboard inherits the default keyboard and overrides its own keys") {
-                    val letter = theme.presetKeyboards.getValue("letter")
-                    val default = theme.presetKeyboards.getValue("default")
-                    letter.asciiMode shouldBe 1
-                    letter.resetAsciiMode shouldBe true
-                    letter.lock shouldBe false
-                    letter.name shouldBe default.name
-                    letter.width shouldBe default.width
-                    letter.height shouldBe default.height
-                    letter.keys.size shouldBe default.keys.size
-                    letter.keys.first().click shouldBe default.keys.first().click
-                }
-
-                Then("the pure __include 'scj6' keyboard equals cangjie5") {
-                    theme.presetKeyboards.getValue("scj6") shouldBe
-                        theme.presetKeyboards.getValue("cangjie5")
                 }
             }
         }
