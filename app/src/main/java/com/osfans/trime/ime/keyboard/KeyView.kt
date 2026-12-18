@@ -323,6 +323,7 @@ class KeyView(
                 colorFilter = if (label.hasEmoji()) emojiColorFilter else null
                 this.textSize = textSize
                 typeface = theme.fonts.key
+                isFakeBoldText = keyboardView.keyTextBold
                 clearShadowLayer()
             }
 

@@ -41,7 +41,8 @@ class GeneralStyleTest :
                     style.horizontalGap shouldBe 4
                     style.keyHeight shouldBe 48
                     style.keyLongTextSize shouldBe 16f
-                    style.keyTextSize shouldBe 24f
+                    style.keyTextBold shouldBe true
+                    style.keyTextSize shouldBe 22f
                     style.keyWidth shouldBe 10f
                     style.labelTextSize shouldBe 22f
                     style.keyboardHeight shouldBe 250

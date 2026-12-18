@@ -28,7 +28,8 @@ class ThemeGoldenTest :
                     val style = theme.style
                     style.autoCaps shouldBe false
                     style.candidateTextSize shouldBe 18f
-                    style.keyTextSize shouldBe 24f
+                    style.keyTextSize shouldBe 22f
+                    style.keyTextBold shouldBe true
                     style.keyWidth shouldBe 10f
                     style.keyboardHeight shouldBe 250
                     style.keyboardHeightLand shouldBe 200
@@ -69,6 +70,9 @@ class ThemeGoldenTest :
                     keyboard.author shouldBe "暖暖"
                     keyboard.width shouldBe 10f
                     keyboard.asciiMode shouldBe 0
+                    keyboard.keyboardHeight shouldBe 212
+                    keyboard.horizontalGap shouldBe 6
+                    keyboard.verticalGap shouldBe 12
                     keyboard.keys.size shouldBe 36
                     val firstKey = keyboard.keys.first()
                     firstKey.click shouldBe KeyActionToken.Plain("q")
@@ -77,6 +81,9 @@ class ThemeGoldenTest :
                     firstKey.swipeDown shouldBe null
                     firstKey.keyBackColor shouldBe "bh1"
                     firstKey.keyTextColor shouldBe "th1"
+                    // 底栏首键（数字键）单独调低行高
+                    keyboard.keys[32].click shouldBe KeyActionToken.Plain("Keyboard_number")
+                    keyboard.keys[32].height shouldBe 44f
                 }
 
                 Then("the two color schemes are the day/night pair") {
