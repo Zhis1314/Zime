@@ -79,10 +79,16 @@ class ThemeGoldenTest :
                     firstKey.keyTextColor shouldBe "th1"
                 }
 
-                Then("the only color scheme is the standard one") {
-                    theme.presetColorSchemes.size shouldBe 1
+                Then("the two color schemes are the day/night pair") {
+                    theme.presetColorSchemes.size shouldBe 2
                     val defaultScheme = theme.presetColorSchemes.getValue("default")
-                    defaultScheme["name"] shouldBe "标准配色！"
+                    val nightScheme = theme.presetColorSchemes.getValue("night")
+                    defaultScheme["name"] shouldBe "日间配色"
+                    nightScheme["name"] shouldBe "夜间配色"
+                    defaultScheme["dark_scheme"] shouldBe "night"
+                    nightScheme["light_scheme"] shouldBe "default"
+                    defaultScheme["corner"] shouldBe "0xffcecfd0"
+                    nightScheme["corner"] shouldBe "0xff5c5c5c"
                 }
 
                 Then("fallback colors override table is decoded") {
