@@ -1114,6 +1114,28 @@ open class TrimeInputMethodService : LifecycleInputMethodService() {
         }
     }
 
+    /**
+     * 清空：候选栏有内容时先清空编码，否则清空输入框中的全部文本。
+     */
+    fun clearInputText() {
+        if (rime.run { statusCached }.isComposing || rime.run { hasMenu }) {
+            postRimeJob { clearComposition() }
+            return
+        }
+        val ic = currentInputConnection ?: return
+        val etr = ExtractedTextRequest().apply { token = 0 }
+        val extracted = ic.getExtractedText(etr, 0) ?: return
+        val text = extracted.text ?: return
+        if (text.isEmpty()) return
+        val start = extracted.startOffset
+        val end = start + text.length
+        ic.beginBatchEdit()
+        ic.finishComposingText()
+        ic.setSelection(start, end)
+        ic.commitText("", 1)
+        ic.endBatchEdit()
+    }
+
     /** Returns false when there is no editor to write to, so a caller can retry later. */
     internal fun updateComposingText(text: String): Boolean {
         val ic = currentInputConnection ?: return false

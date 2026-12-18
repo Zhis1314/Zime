@@ -8,6 +8,7 @@ package com.osfans.trime.ime.keyboard
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
@@ -319,6 +320,7 @@ class KeyView(
         } else {
             textPaint.apply {
                 color = textColor
+                colorFilter = if (label.hasEmoji()) emojiColorFilter else null
                 this.textSize = textSize
                 typeface = theme.fonts.key
                 clearShadowLayer()
@@ -397,6 +399,7 @@ class KeyView(
                 color = textColor
                 this.textSize = textSize
                 typeface = theme.fonts.symbol
+                textAlign = if (isTop) Paint.Align.CENTER else Paint.Align.RIGHT
             }
 
             if (cachedSymbolText != text) {
@@ -412,7 +415,11 @@ class KeyView(
             val lineHeight = fontMetrics.descent - fontMetrics.ascent
             val totalHeight = lineHeight * lines.size
 
-            val centerX = (width - paddingLeft - paddingRight) / 2f + paddingLeft + sp(offsetX)
+            val centerX = if (isTop) {
+                (width - paddingLeft - paddingRight) / 2f + paddingLeft + sp(offsetX)
+            } else {
+                width - paddingRight + sp(offsetX)
+            }
             val startY = if (isTop) {
                 paddingTop - fontMetrics.top + sp(offsetY) - (totalHeight - lineHeight) / 2
             } else {
@@ -424,5 +431,19 @@ class KeyView(
                 canvas.drawText(lines[i], centerX, lineY, symbolPaint)
             }
         }
+    }
+
+    private fun String.hasEmoji(): Boolean {
+        var i = 0
+        while (i < length) {
+            val cp = codePointAt(i)
+            if (cp in 0x1F000..0x1FAFF) return true
+            i += Character.charCount(cp)
+        }
+        return false
+    }
+
+    private companion object {
+        val emojiColorFilter = PorterDuffColorFilter(Color.BLACK, PorterDuff.Mode.SRC_IN)
     }
 }

@@ -54,6 +54,7 @@ data class TextKeyboard(
         val label: String = "",
         val labelSymbol: String = "",
         val hint: String = "",
+        val hintAscii: String = "",
         val sendBindings: Boolean = true,
         val keyTextSize: Float = 0f,
         val symbolTextSize: Float = 0f,

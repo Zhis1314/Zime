@@ -187,6 +187,7 @@ class CommonKeyboardActionListener(override val di: DI) : DIAware {
                     "set_theme" -> handleTheme(arg)
                     "broadcast" -> service.sendBroadcast(Intent(arg))
                     "clipboard" -> handleClipboard()
+                    "clear_input" -> service.clearInputText()
                     "commit" -> service.commitText(arg)
                     "date" -> service.commitText(customFormatDateTime(arg))
                     "run" -> handleRunCommand(arg)
