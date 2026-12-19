@@ -6,11 +6,16 @@
 package com.osfans.trime.ime.core
 
 import android.annotation.SuppressLint
+import android.graphics.Outline
+import android.graphics.Path
 import android.graphics.Rect
 import android.os.Build
 import android.view.ContextThemeWrapper
 import android.view.View
+import android.view.ViewOutlineProvider
+import android.view.ViewTreeObserver
 import android.view.WindowInsets
+import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InlineSuggestionsResponse
 import android.widget.ImageView
@@ -88,6 +93,45 @@ class InputView(
     private val placeholderListener = OnClickListener { }
 
     private val prefs = AppPrefs.defaultInstance()
+
+    private var glassBlurWindow: GlassBlurWindow? = null
+    private var blurAvailabilityListener: java.util.function.Consumer<Boolean>? = null
+
+    private val globalLayoutListener = ViewTreeObserver.OnGlobalLayoutListener { updateGlassWindow() }
+
+    @Suppress("DEPRECATION")
+    private val keyboardTopOutlineProvider =
+        object : ViewOutlineProvider() {
+            override fun getOutline(
+                view: View,
+                outline: Outline,
+            ) {
+                val width = view.width
+                val height = view.height
+                if (!KeyboardGlass.roundedTop || floatingKeyboard.isActive || width <= 0 || height <= 0) {
+                    outline.setRect(0, 0, width, height)
+                    return
+                }
+                val radius =
+                    (KeyboardGlass.TOP_CORNER_RADIUS_DP * resources.displayMetrics.density)
+                        .coerceAtMost(minOf(width, height) / 2f)
+                if (radius <= 0f) {
+                    outline.setRect(0, 0, width, height)
+                    return
+                }
+                val path =
+                    Path().apply {
+                        moveTo(0f, radius)
+                        arcTo(0f, 0f, radius * 2f, radius * 2f, 180f, 90f, false)
+                        lineTo(width - radius, 0f)
+                        arcTo(width - radius * 2f, 0f, width.toFloat(), radius * 2f, -90f, 90f, false)
+                        lineTo(width.toFloat(), height.toFloat())
+                        lineTo(0f, height.toFloat())
+                        close()
+                    }
+                outline.setConvexPath(path)
+            }
+        }
 
     private var dockedBottomInset = 0
 
@@ -210,9 +254,12 @@ class InputView(
             dp(keyboardBottomPadding)
 
     val keyboardView: View
+    private var keyboardViewReady = false
 
     /** Restyles colors after a scheme switch without rebuilding the view tree. */
     fun refreshColors() {
+        updateGlassState()
+        applyGlassAlpha()
         refreshKeyboardBackground()
         floatingKeyboard.refreshColors()
         popup.refreshColors()
@@ -221,6 +268,9 @@ class InputView(
         // Restyles every page that has a view, including the ones cached below
         // the current route; a page built later picks up the new scheme itself.
         pageHost.refreshColors()
+        keyboardPage.refreshColors()
+        applyKeyboardShape()
+        updateGlassWindow()
     }
 
     /** Samples `keyboard_background` for the current keyboard size. */
@@ -229,6 +279,86 @@ class InputView(
         val height = keyboardView.height
         if (width <= 0 || height <= 0) return
         keyboardBackground.imageDrawable = scope.drawable("keyboard_background", width, height)
+        keyboardBackground.alpha = KeyboardGlass.backgroundAlpha
+    }
+
+    private fun updateGlassState() {
+        KeyboardGlass.refresh(context, scope, floatingKeyboard.isActive)
+    }
+
+    private fun applyGlassAlpha() {
+        keyboardBackground.alpha = KeyboardGlass.backgroundAlpha
+    }
+
+    /** Re-reads glass preferences and restyles the layers drawn over the blur. */
+    private fun refreshGlass() {
+        if (!keyboardViewReady) return
+        updateGlassState()
+        applyGlassAlpha()
+        inputBar.refreshColors()
+        pageHost.refreshColors()
+        keyboardPage.refreshColors()
+        applyKeyboardShape()
+        updateGlassWindow()
+    }
+
+    /** Top corners are clipped only while docked; the floating card owns its own outline. */
+    private fun applyKeyboardShape() {
+        if (!keyboardViewReady || floatingKeyboard.isActive) return
+        val rounded = KeyboardGlass.roundedTop
+        keyboardView.clipToOutline = rounded
+        keyboardView.outlineProvider = if (rounded) keyboardTopOutlineProvider else null
+        keyboardView.invalidateOutline()
+    }
+
+    /** Keeps the system blur window under the docked keyboard rectangle. */
+    private fun updateGlassWindow() {
+        if (!keyboardViewReady || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        val active = KeyboardGlass.backdropActive && !floatingKeyboard.isActive
+        if (!active || visibility != VISIBLE || !isShown || keyboardView.width <= 0 || keyboardView.height <= 0) {
+            glassBlurWindow?.setVisible(false)
+            return
+        }
+        val win = runCatching { service.window.window }.getOrNull() ?: return
+        val parent = win.decorView
+        val token = parent.windowToken ?: return
+        val blurWindow = glassBlurWindow ?: ImeGlassBlurWindow(context).also { glassBlurWindow = it }
+        blurWindow.configure(true, KeyboardGlass.blurRadiusPx, KeyboardGlass.blurCornerRadiusPx)
+        val location = IntArray(2)
+        keyboardView.getLocationInWindow(location)
+        blurWindow.setRegion(
+            Rect(
+                location[0],
+                location[1],
+                location[0] + keyboardView.width,
+                location[1] + keyboardView.height,
+            ),
+        )
+        blurWindow.setVisible(true)
+        blurWindow.update(parent, token)
+    }
+
+    private fun setupBlurAvailabilityListener() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || blurAvailabilityListener != null) return
+        runCatching {
+            val manager = context.getSystemService(WindowManager::class.java) ?: return
+            val listener =
+                java.util.function.Consumer<Boolean> {
+                    ContextCompat.getMainExecutor(context).execute { refreshGlass() }
+                }
+            blurAvailabilityListener = listener
+            manager.addCrossWindowBlurEnabledListener(ContextCompat.getMainExecutor(context), listener)
+        }
+    }
+
+    private fun removeBlurAvailabilityListener() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        val listener = blurAvailabilityListener ?: return
+        blurAvailabilityListener = null
+        runCatching {
+            context.getSystemService(WindowManager::class.java)
+                ?.removeCrossWindowBlurEnabledListener(listener)
+        }
     }
 
     /** Releases the built keyboards that are not currently shown. */
@@ -317,6 +447,7 @@ class InputView(
                     },
                 )
             }
+        keyboardViewReady = true
 
         // The background can only be sampled once the keyboard has a size, which
         // rotation and height changes alter.
@@ -326,7 +457,11 @@ class InputView(
                 lastKeyboardHeight = v.height
                 refreshKeyboardBackground()
             }
+            updateGlassWindow()
         }
+
+        updateGlassState()
+        applyGlassAlpha()
 
         updateWindowViewHeightJob =
             service.lifecycleScope.launch {
@@ -381,6 +516,28 @@ class InputView(
     /** Moves the keyboard into a floating window or back. */
     fun setFloatingMode(floating: Boolean) = floatingKeyboard.setFloatingMode(floating)
 
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        keyboardView.viewTreeObserver.addOnGlobalLayoutListener(globalLayoutListener)
+        setupBlurAvailabilityListener()
+        refreshGlass()
+    }
+
+    override fun onVisibilityChanged(
+        changedView: View,
+        visibility: Int,
+    ) {
+        super.onVisibilityChanged(changedView, visibility)
+        if (changedView === this && keyboardViewReady) {
+            updateGlassWindow()
+        }
+    }
+
+    override fun onWindowVisibilityChanged(visibility: Int) {
+        super.onWindowVisibilityChanged(visibility)
+        if (keyboardViewReady) updateGlassWindow()
+    }
+
     override fun onSizeChanged(
         w: Int,
         h: Int,
@@ -427,6 +584,7 @@ class InputView(
         } else {
             floatingKeyboard.resetFloatingGeometry()
         }
+        refreshGlass()
     }
 
     override fun onApplyWindowInsets(insets: WindowInsets): WindowInsets {
@@ -447,6 +605,7 @@ class InputView(
         }
         // A manual landscape dock only lasts while the card is visible.
         floatingKeyboard.onInputViewShown()
+        updateGlassWindow()
     }
 
     /**
@@ -458,6 +617,7 @@ class InputView(
     /** Forgets a manual landscape dock once the input view is hidden. */
     fun onInputViewHidden() {
         floatingKeyboard.onInputViewHidden()
+        glassBlurWindow?.setVisible(false)
     }
 
     fun updateEnterKeyLabel(info: EditorInfo) {
@@ -516,6 +676,10 @@ class InputView(
         // cancel the notification job and clear all broadcast receivers,
         // implies that InputView should not be attached again after detached.
         updateWindowViewHeightJob.cancel()
+        keyboardView.viewTreeObserver.removeOnGlobalLayoutListener(globalLayoutListener)
+        removeBlurAvailabilityListener()
+        glassBlurWindow?.dispose()
+        glassBlurWindow = null
         navigator.disposeAll()
         popup.root.removeAllViews()
         broadcaster.clear()

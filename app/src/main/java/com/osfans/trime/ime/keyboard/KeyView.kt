@@ -18,11 +18,13 @@ import android.view.KeyEvent
 import com.mikepenz.iconics.IconicsDrawable
 import com.mikepenz.iconics.utils.sizeDp
 import com.osfans.trime.data.theme.Theme
+import com.osfans.trime.ime.core.KeyboardGlass
 import com.osfans.trime.ime.core.TrimeInputMethodService
 import com.osfans.trime.ime.popup.PopupAction
 import com.osfans.trime.ime.popup.PopupDelegate
 import com.osfans.trime.util.sp
 import splitties.dimensions.dp
+import kotlin.math.roundToInt
 
 @SuppressLint("ClickableViewAccessibility", "ViewConstructor")
 class KeyView(
@@ -333,7 +335,8 @@ class KeyView(
     }
 
     private fun drawBackground(canvas: Canvas, k: Key) {
-        val bg = k.getBackgroundDrawable() ?: return
+        val bg = k.getBackgroundDrawable()?.mutate() ?: return
+        bg.alpha = (KeyboardGlass.keyAlpha.coerceIn(0f, 1f) * 255f).roundToInt()
 
         if (bg is GradientDrawable) {
             k.roundCorner.takeIf { it > 0f }?.let { bg.cornerRadius = dp(it) }

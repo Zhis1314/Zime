@@ -30,6 +30,7 @@ import com.osfans.trime.ime.bar.ui.CandidateUi
 import com.osfans.trime.ime.bar.ui.TabUi
 import com.osfans.trime.ime.broadcast.InputBroadcastReceiver
 import com.osfans.trime.ime.candidates.compact.CompactCandidateDelegate
+import com.osfans.trime.ime.core.KeyboardGlass
 import com.osfans.trime.ime.core.TrimeInputMethodService
 import com.osfans.trime.ime.keyboard.CommonKeyboardActionListener
 import com.osfans.trime.ime.keyboard.KeyBehavior
@@ -223,11 +224,13 @@ class InputBarDelegate(override val di: DI) :
     val view by lazy {
         ViewAnimator(context).apply {
             background =
-                scope.decorDrawable(
-                    "candidate_background",
-                    "candidate_border_color",
-                    dp(theme.style.candidateBorder),
-                    dp(theme.style.candidateBorderRound),
+                KeyboardGlass.applyBackgroundAlpha(
+                    scope.decorDrawable(
+                        "candidate_background",
+                        "candidate_border_color",
+                        dp(theme.style.candidateBorder),
+                        dp(theme.style.candidateBorderRound),
+                    ),
                 )
             add(alwaysUi.root, lParams(matchParent, matchParent))
             add(candidateUi.root, lParams(matchParent, matchParent))
@@ -241,11 +244,13 @@ class InputBarDelegate(override val di: DI) :
     /** Restyles the bar after a scheme switch without rebuilding its views. */
     fun refreshColors() {
         view.background =
-            scope.decorDrawable(
-                "candidate_background",
-                "candidate_border_color",
-                context.dp(theme.style.candidateBorder),
-                context.dp(theme.style.candidateBorderRound),
+            KeyboardGlass.applyBackgroundAlpha(
+                scope.decorDrawable(
+                    "candidate_background",
+                    "candidate_border_color",
+                    context.dp(theme.style.candidateBorder),
+                    context.dp(theme.style.candidateBorderRound),
+                ),
             )
         alwaysUi.refreshColors()
         candidateUi.refreshColors()

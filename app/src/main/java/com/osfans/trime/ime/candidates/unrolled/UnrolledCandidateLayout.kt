@@ -14,6 +14,7 @@ import com.osfans.trime.R
 import com.osfans.trime.data.theme.Theme
 import com.osfans.trime.data.theme.ThemeScope
 import com.osfans.trime.ime.bar.ui.ToolButton
+import com.osfans.trime.ime.core.KeyboardGlass
 import splitties.dimensions.dp
 import splitties.views.dsl.constraintlayout.bottomOfParent
 import splitties.views.dsl.constraintlayout.bottomToTopOf
@@ -113,11 +114,13 @@ class UnrolledCandidateLayout(
         buttons.forEach { it.refreshColors() }
     }
 
-    private fun pageBackground() = scope.decorDrawable(
-        "candidate_background",
-        "candidate_border_color",
-        dp(theme.style.candidateBorder),
-        dp(theme.style.candidateBorderRound),
+    private fun pageBackground() = KeyboardGlass.applyBackgroundAlpha(
+        scope.decorDrawable(
+            "candidate_background",
+            "candidate_border_color",
+            dp(theme.style.candidateBorder),
+            dp(theme.style.candidateBorderRound),
+        ),
     )
 
     private fun stripButton(
