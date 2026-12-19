@@ -1,0 +1,11 @@
+# 简洁
+- Zime 是 Trime 的分支，旨在跟踪上游更新的同时追求最极致的简洁
+- 默认设置就是最好的设置，旨在避免信息过载的同时能够直接上手使用
+
+# 备忘
+- Gradle 使用"/storage/Disk_1/App/gradle/bin/gradle"
+- 运行"./Build.fish"可一键出包
+
+# git push
+- "./PAT.txt"里面存放着该仓库的密钥
+- 提交前必须让用户审阅一次标题和正文
