@@ -27,8 +27,8 @@ class KeyFeedbackUi(
 ) {
     private val theme: Theme get() = scope.theme
 
-    private val widthFactor = 1.15f // 气泡宽度 = 键帽宽 × 该系数
-    private val heightFactor = 1.2f // 气泡高度 = 键帽高 × 该系数
+    private val widthFactor = 1.08f // 气泡宽度 = 键帽宽 × 该系数
+    private val heightFactor = 1.12f // 气泡高度 = 键帽高 × 该系数
     private val bottomGap = context.dp(2) // 气泡与键帽顶边的间隙
     private val textHorizontalPadding = context.dp(8).toFloat()
     private val cornerFactor = 1.5f // 气泡圆角 = 键帽圆角 × 该系数

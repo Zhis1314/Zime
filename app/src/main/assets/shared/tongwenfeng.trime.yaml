@@ -171,7 +171,7 @@ colors:
 preset_color_schemes:
   default:
     name: "日间配色"  #方案名称
-    author: AAPL #作者信息
+    author: Zhis #作者信息
     dark_scheme: night #跟随系统深浅色时的夜间方案
     back_color: *day_keyboard #候选区背景状态栏
     candidate_separator_color: *day_keyboard #候选分割背景
@@ -219,7 +219,7 @@ preset_color_schemes:
     corner: *day_corner #空格键右下角标颜色
   night:
     name: "夜间配色"  #方案名称
-    author: AAPL #作者信息
+    author: Zhis #作者信息
     light_scheme: default #跟随系统深浅色时的日间方案
     back_color: *night_keyboard #候选区背景状态栏
     candidate_separator_color: *night_keyboard #候选分割背景
