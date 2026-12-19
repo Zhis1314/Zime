@@ -10,7 +10,6 @@ import android.os.Build
 import android.view.WindowManager
 import com.osfans.trime.data.theme.ThemeScope
 import com.osfans.trime.util.ColorUtils
-import kotlin.math.roundToInt
 
 /**
  * 键盘顶部圆角与毛玻璃的共享状态。
@@ -94,9 +93,13 @@ object KeyboardGlass {
         return if (dark) 0.35f else 0.8f
     }
 
-    /** 给背景 drawable 应用毛玻璃背板不透明度；关闭玻璃时为原样不透明。 */
+    /**
+     * 候选栏/展开页叠在 keyboardBackground 之上：毛玻璃开启时键盘背板已经绘制了
+     * 半透明底色，这里若再叠一层同色半透明会形成更深的色块，所以让面板透明、
+     * 直接透出键盘背板；关闭玻璃时保持原样不透明。
+     */
     fun applyBackgroundAlpha(drawable: Drawable?): Drawable? =
         drawable?.mutate()?.also {
-            it.alpha = (backgroundAlpha.coerceIn(0f, 1f) * 255f).roundToInt()
+            it.alpha = if (backdropActive) 0 else 255
         }
 }

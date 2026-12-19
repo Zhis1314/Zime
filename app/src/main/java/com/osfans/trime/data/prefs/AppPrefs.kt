@@ -110,7 +110,7 @@ class AppPrefs(
             fun isPerApp() = this == PER_APP
         }
 
-        val inlinePreeditMode = enum(R.string.inline_preedit_mode, INLINE_PREEDIT_MODE, InlinePreeditMode.DISABLE)
+        val inlinePreeditMode = enum(R.string.inline_preedit_mode, INLINE_PREEDIT_MODE, InlinePreeditMode.COMPOSING_TEXT)
         val asciiSwitchTips = switch(R.string.ascii_switch_tips, ASCII_SWITCH_TIPS, true)
         val inlineSuggestions = switch(R.string.inline_suggestions, INLINE_SUGGESTIONS, true)
         val sharedInputState = enum(R.string.shared_input_state, SHARED_INPUT_STATE, SharedInputState.GLOBAL)

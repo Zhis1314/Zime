@@ -8,6 +8,7 @@ package com.osfans.trime.ime.composition
 import android.content.Context
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
+import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.widget.LinearLayout
@@ -37,6 +38,9 @@ open class PreeditUi(
     val preedit =
         view(::PreeditTextView) {
             setTextColor(textColor)
+            gravity = Gravity.CENTER_VERTICAL
+            includeFontPadding = false
+            visibility = View.GONE
             textSize = theme.preedit.foreground.fontSize
             typeface = theme.fonts.text
             setupPreeditView?.invoke(this)
@@ -49,6 +53,7 @@ open class PreeditUi(
 
             init {
                 orientation = HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
                 add(preedit, lParams())
             }
         }

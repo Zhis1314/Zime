@@ -9,6 +9,7 @@ import android.view.View
 import com.osfans.trime.R
 import com.osfans.trime.data.theme.Theme
 import com.osfans.trime.data.theme.ThemeScope
+import com.osfans.trime.ime.core.KeyboardGlass
 import splitties.dimensions.dp
 import splitties.views.dsl.constraintlayout.before
 import splitties.views.dsl.constraintlayout.centerVertically
@@ -31,8 +32,13 @@ class CandidateUi(
             visibility = View.INVISIBLE
         }
 
+    // 顶部圆角裁掉了两侧的角，候选词需要内缩避免贴到圆弧上。
+    private val cornerInset =
+        if (KeyboardGlass.roundedTop) ctx.dp(KeyboardGlass.TOP_CORNER_RADIUS_DP / 2f).toInt() else 0
+
     override val root =
         ctx.constraintLayout {
+            setPadding(cornerInset, 0, cornerInset, 0)
             add(
                 unrollButton,
                 lParams(dp(40)) {
