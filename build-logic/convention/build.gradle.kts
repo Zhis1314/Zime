@@ -8,7 +8,7 @@ plugins {
     `java-gradle-plugin`
 }
 
-group = "com.osfans.trime.build_logic"
+group = "io.github.zhis.zime.build_logic"
 
 dependencies {
     compileOnly(libs.android.gradlePlugin)
@@ -19,23 +19,23 @@ dependencies {
 gradlePlugin {
     plugins {
         register("androidAppConvention") {
-            id = "com.osfans.trime.app-convention"
+            id = "io.github.zhis.zime.app-convention"
             implementationClass = "AndroidAppConventionPlugin"
         }
         register("dataChecksums") {
-            id = "com.osfans.trime.data-checksums"
+            id = "io.github.zhis.zime.data-checksums"
             implementationClass = "DataChecksumsPlugin"
         }
         register("nativeAppConvention") {
-            id = "com.osfans.trime.native-app-convention"
+            id = "io.github.zhis.zime.native-app-convention"
             implementationClass = "NativeAppConventionPlugin"
         }
         register("nativeCacheHash") {
-            id = "com.osfans.trime.native-cache-hash"
+            id = "io.github.zhis.zime.native-cache-hash"
             implementationClass = "NativeCacheHashPlugin"
         }
         register("openccData") {
-            id = "com.osfans.trime.opencc-data"
+            id = "io.github.zhis.zime.opencc-data"
             implementationClass = "OpenCCDataPlugin"
         }
     }

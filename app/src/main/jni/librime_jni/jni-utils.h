@@ -163,67 +163,67 @@ class GlobalRefSingleton {
     BooleanInit = env->GetMethodID(Boolean, "<init>", "(Z)V");
 
     Rime = reinterpret_cast<jclass>(
-        env->NewGlobalRef(env->FindClass("com/osfans/trime/core/Rime")));
+        env->NewGlobalRef(env->FindClass("io/github/zhis/zime/core/Rime")));
     HandleRimeMessage = env->GetStaticMethodID(Rime, "handleRimeMessage",
                                                "(I[Ljava/lang/Object;)V");
 
     CandidateProto = reinterpret_cast<jclass>(env->NewGlobalRef(
-        env->FindClass("com/osfans/trime/core/CandidateProto")));
+        env->FindClass("io/github/zhis/zime/core/CandidateProto")));
     CandidateProtoInit = env->GetMethodID(
         CandidateProto, "<init>",
         "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V");
 
     CommitProto = reinterpret_cast<jclass>(
-        env->NewGlobalRef(env->FindClass("com/osfans/trime/core/CommitProto")));
+        env->NewGlobalRef(env->FindClass("io/github/zhis/zime/core/CommitProto")));
     CommitProtoInit =
         env->GetMethodID(CommitProto, "<init>", "(Ljava/lang/String;)V");
 
     ContextProto = reinterpret_cast<jclass>(env->NewGlobalRef(
-        env->FindClass("com/osfans/trime/core/ContextProto")));
+        env->FindClass("io/github/zhis/zime/core/ContextProto")));
     ContextProtoInit =
         env->GetMethodID(ContextProto, "<init>",
-                         "(Lcom/osfans/trime/core/CompositionProto;Ljava/lang/"
+                         "(Lio/github/zhis/zime/core/CompositionProto;Ljava/lang/"
                          "String;I)V");
 
     CompositionProto = reinterpret_cast<jclass>(env->NewGlobalRef(
-        env->FindClass("com/osfans/trime/core/CompositionProto")));
+        env->FindClass("io/github/zhis/zime/core/CompositionProto")));
     CompositionProtoInit =
         env->GetMethodID(CompositionProto, "<init>",
                          "(IIIILjava/lang/String;Ljava/lang/String;)V");
 
     StatusProto = reinterpret_cast<jclass>(
-        env->NewGlobalRef(env->FindClass("com/osfans/trime/core/StatusProto")));
+        env->NewGlobalRef(env->FindClass("io/github/zhis/zime/core/StatusProto")));
     StatusProtoInit =
         env->GetMethodID(StatusProto, "<init>",
                          "(Ljava/lang/String;Ljava/lang/String;ZZZZZZZ)V");
 
     RimeResponse = reinterpret_cast<jclass>(env->NewGlobalRef(
-        env->FindClass("com/osfans/trime/core/RimeResponse")));
+        env->FindClass("io/github/zhis/zime/core/RimeResponse")));
     RimeResponseInit = env->GetMethodID(
         RimeResponse, "<init>",
-        "(Lcom/osfans/trime/core/CommitProto;Lcom/osfans/trime/core/"
-        "CompositionProto;Lcom/osfans/trime/core/Candidates;"
-        "Lcom/osfans/trime/core/StatusProto;)V");
+        "(Lio/github/zhis/zime/core/CommitProto;Lio/github/zhis/zime/core/"
+        "CompositionProto;Lio/github/zhis/zime/core/Candidates;"
+        "Lio/github/zhis/zime/core/StatusProto;)V");
 
     CandidatesPaged = reinterpret_cast<jclass>(env->NewGlobalRef(
-        env->FindClass("com/osfans/trime/core/Candidates$Paged")));
+        env->FindClass("io/github/zhis/zime/core/Candidates$Paged")));
     CandidatesPagedInit =
         env->GetMethodID(CandidatesPaged, "<init>",
-                         "(ZZZI[Lcom/osfans/trime/core/CandidateProto;)V");
+                         "(ZZZI[Lio/github/zhis/zime/core/CandidateProto;)V");
 
     CandidatesBulk = reinterpret_cast<jclass>(env->NewGlobalRef(
-        env->FindClass("com/osfans/trime/core/Candidates$Bulk")));
+        env->FindClass("io/github/zhis/zime/core/Candidates$Bulk")));
     CandidatesBulkInit =
         env->GetMethodID(CandidatesBulk, "<init>",
-                         "(II[Lcom/osfans/trime/core/CandidateProto;)V");
+                         "(II[Lio/github/zhis/zime/core/CandidateProto;)V");
 
     SchemaListItem = reinterpret_cast<jclass>(
-        env->NewGlobalRef(env->FindClass("com/osfans/trime/core/SchemaItem")));
+        env->NewGlobalRef(env->FindClass("io/github/zhis/zime/core/SchemaItem")));
     SchemaListItemInit = env->GetMethodID(
         SchemaListItem, "<init>", "(Ljava/lang/String;Ljava/lang/String;)V");
 
     KeyEvent = reinterpret_cast<jclass>(env->NewGlobalRef(
-        env->FindClass("com/osfans/trime/core/RimeKeyEvent")));
+        env->FindClass("io/github/zhis/zime/core/RimeKeyEvent")));
     KeyEventInit =
         env->GetMethodID(KeyEvent, "<init>", "(IILjava/lang/String;)V");
   }

@@ -22,7 +22,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     </queries>
 
     <application
-        android:name="com.osfans.trime.TrimeApplication"
+        android:name="io.github.zhis.zime.TrimeApplication"
         android:allowBackup="true"
         android:icon="@mipmap/ic_app_icon"
         android:label="@string/trime_app_name"
@@ -120,7 +120,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
         <!-- Using an activity alias to disable/enable the app icon in the launcher -->
         <activity-alias
-            android:name="com.osfans.trime.MainLauncherAlias"
+            android:name="io.github.zhis.zime.MainLauncherAlias"
             android:exported="true"
             android:label="@string/trime_app_name"
             android:targetActivity=".ui.main.MainActivity">

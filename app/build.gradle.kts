@@ -4,11 +4,11 @@
  */
 
 plugins {
-    id("com.osfans.trime.app-convention")
-    id("com.osfans.trime.native-app-convention")
-    id("com.osfans.trime.data-checksums")
-    id("com.osfans.trime.native-cache-hash")
-    id("com.osfans.trime.opencc-data")
+    id("io.github.zhis.zime.app-convention")
+    id("io.github.zhis.zime.native-app-convention")
+    id("io.github.zhis.zime.data-checksums")
+    id("io.github.zhis.zime.native-cache-hash")
+    id("io.github.zhis.zime.opencc-data")
     alias(libs.plugins.aboutlibraries)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kotlin.parcelize)
@@ -16,12 +16,12 @@ plugins {
 }
 
 android {
-    namespace = "com.osfans.trime"
+    namespace = "io.github.zhis.zime"
     compileSdk = 37
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
-        applicationId = "com.osfans.trime"
+        applicationId = "io.github.zhis.zime"
         minSdk = 26
         targetSdk = 37
         versionCode = 20270101

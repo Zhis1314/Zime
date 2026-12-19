@@ -8,7 +8,7 @@
 #include "jni-utils.h"
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_osfans_trime_data_opencc_OpenCCDictManager_openCCDictConv(
+Java_io_github_zhis_zime_data_opencc_OpenCCDictManager_openCCDictConv(
     JNIEnv* env, jclass clazz, jstring src, jstring dest) {
   try {
     auto src_file = CString(env, src);
