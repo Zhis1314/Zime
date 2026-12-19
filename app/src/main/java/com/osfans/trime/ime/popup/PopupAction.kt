@@ -43,4 +43,17 @@ sealed class PopupAction {
         override val viewId: Int,
         var outAction: String? = null,
     ) : PopupAction()
+
+    data class KeyFeedbackAction(
+        override val viewId: Int,
+        val content: String,
+        val bounds: Rect,
+        val backColor: Int,
+        val textColor: Int,
+        val radius: Float,
+    ) : PopupAction()
+
+    data object DismissKeyFeedbackAction : PopupAction() {
+        override val viewId: Int = -1
+    }
 }

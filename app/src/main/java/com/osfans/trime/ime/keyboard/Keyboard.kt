@@ -26,6 +26,7 @@ class Keyboard(
     selfConfig: TextKeyboard? = null,
     private val floating: Boolean = false,
     private val floatingScalePercent: Int = 100,
+    private val keyboardId: String = "",
 ) {
 
     /** 按鍵默認水平間距  */
@@ -122,6 +123,9 @@ class Keyboard(
 
     /** Whether this keyboard was laid out for the floating card. */
     val isFloatingLayout: Boolean get() = floating
+
+    /** 26 键中英全键盘在按下时弹出按键气泡，其他键盘不弹。 */
+    val showKeyFeedback: Boolean get() = keyboardId == "default" || keyboardId == "letter"
 
     /** Key area height before the floating scale is applied. */
     val unscaledKeyboardHeight: Int get() = resolvedKeyboardHeight

@@ -36,6 +36,8 @@ class PopupDelegate(override val di: DI) : DIAware {
 
     private val showingContainerUi = HashMap<Int, PopupContainerUi>()
 
+    private var keyFeedbackUi: KeyFeedbackUi? = null
+
     private val popupBottomMargin by lazy {
         context.dp(theme.style.popupBottomMargin)
     }
@@ -221,7 +223,31 @@ class PopupDelegate(override val di: DI) : DIAware {
         service.requestInputViewInsetsUpdate()
     }
 
+    private fun showKeyFeedback(action: PopupAction.KeyFeedbackAction) {
+        val ui = keyFeedbackUi ?: KeyFeedbackUi(context, scope).also { keyFeedbackUi = it }
+        val params = ui.bind(
+            content = action.content,
+            keyBounds = action.bounds,
+            keyRadius = action.radius,
+            backColor = action.backColor,
+            textColor = action.textColor,
+            rootBounds = rootBounds,
+        )
+        if (ui.root.parent == null) {
+            root.addView(ui.root, params)
+        } else {
+            root.updateViewLayout(ui.root, params)
+        }
+    }
+
+    private fun dismissKeyFeedback() {
+        keyFeedbackUi?.let { ui ->
+            if (ui.root.parent == root) root.removeView(ui.root)
+        }
+    }
+
     fun dismissAll() {
+        dismissKeyFeedback()
         // avoid modifying collection while iterating
         dismissJobs.forEach { (_, job) ->
             job.cancel()
@@ -284,6 +310,8 @@ class PopupDelegate(override val di: DI) : DIAware {
                 is PopupAction.PreviewUpdateAction -> updatePopup(viewId, content)
                 is PopupAction.ShowKeyboardAction -> showKeyboard(viewId, keys, bounds)
                 is PopupAction.TriggerAction -> outAction = triggerFocused(viewId)
+                is PopupAction.KeyFeedbackAction -> showKeyFeedback(this)
+                is PopupAction.DismissKeyFeedbackAction -> dismissKeyFeedback()
             }
         }
     }

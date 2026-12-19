@@ -146,6 +146,9 @@ class Key(
     private fun <T> schemeColor(resolve: () -> T) = SchemeColorCache(resolve)
 
     private val keyBackground by schemeColor { getDrawable({ keyBackColor }, "key_back_color") }
+    private val keyBackFillColor by schemeColor { getColor({ keyBackColor }, "key_back_color") }
+    private val offKeyBackFillColor by schemeColor { getColor("off_key_back_color", keyBackFillColor) }
+    private val onKeyBackFillColor by schemeColor { getColor("on_key_back_color", keyBackFillColor) }
     private val offKeyBackground by schemeColor { getDrawable("off_key_back_color") ?: keyBackground }
     private val onKeyBackground by schemeColor { getDrawable("on_key_back_color") ?: keyBackground }
     private val hlKeyBackground by schemeColor { getDrawable({ hilitedKeyBackColor }, "hilited_key_back_color") }
@@ -341,6 +344,29 @@ class Key(
         1 -> if (isPressed) hlOffKeyBorderColor else getColor(keyDef?.keyBorderColor ?: "", offKeyBorderColor)
         else -> if (isPressed) hlKeyBorderColor else keyBorderColor
     }
+
+    /** 按键气泡的底色：键帽原本的底色。 */
+    fun getBubbleBackColor(): Int = when (appearanceType) {
+        2 -> onKeyBackFillColor
+        1 -> keyDef?.keyBackColor.takeIf { !it.isNullOrEmpty() }?.let { keyBackFillColor } ?: offKeyBackFillColor
+        else -> keyBackFillColor
+    }
+
+    fun getBubbleTextColor(): Int = when (appearanceType) {
+        2 -> onKeyTextColor
+        1 -> getColor(keyDef?.keyTextColor ?: "", offKeyTextColor)
+        else -> keyTextColor
+    }
+
+    /** 字符键(字母、数字、符号)按下时弹气泡；功能键只在滑动时弹。 */
+    val isCharacterKey: Boolean
+        get() {
+            val code = click?.code ?: return false
+            return code in KeyEvent.KEYCODE_A..KeyEvent.KEYCODE_Z ||
+                code in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 ||
+                code in KeyEvent.KEYCODE_COMMA..KeyEvent.KEYCODE_PERIOD ||
+                code in KeyEvent.KEYCODE_GRAVE..KeyEvent.KEYCODE_SLASH
+        }
 
     fun getTextColor(): Int = when (appearanceType) {
         2 -> if (isPressed) hlOnKeyTextColor else onKeyTextColor

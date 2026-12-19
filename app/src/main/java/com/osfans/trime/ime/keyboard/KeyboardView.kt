@@ -41,6 +41,9 @@ class KeyboardView(
     internal val hideKeySymbol: Boolean by AppPrefs.defaultInstance().keyboard.hideKeySymbol
     internal val hideKeyHint: Boolean by AppPrefs.defaultInstance().keyboard.hideKeyHint
 
+    /** 26 键中英全键盘使用按键气泡反馈，优先于主题的按键提示。 */
+    internal val showKeyFeedback: Boolean get() = keyboard.showKeyFeedback
+
     init {
         setWillNotDraw(false)
         buildKeyViews()

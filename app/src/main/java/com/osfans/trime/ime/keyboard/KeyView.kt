@@ -232,6 +232,11 @@ class KeyView(
     }
 
     private fun showPopupPreview(behavior: KeyBehavior = KeyBehavior.CLICK) {
+        // 26 键中英全键盘统一用按键气泡，不再走主题的 popup 提示
+        if (keyboardView.showKeyFeedback) {
+            showKeyFeedback(behavior)
+            return
+        }
         if (!keyboardView.popupOnKeyPress) return
         key.getPreviewText(behavior).takeIf { it.isNotEmpty() }?.let { previewText ->
             val context = if (previewText.isIconFont) {
@@ -241,6 +246,34 @@ class KeyView(
             }
             popup.listener.onPopupAction(PopupAction.PreviewAction(id, context, popupBounds()))
         }
+    }
+
+    private fun showKeyFeedback(behavior: KeyBehavior) {
+        if (behavior == KeyBehavior.CLICK) {
+            // 功能键单击不弹气泡
+            if (!key.isCharacterKey) {
+                dismissKeyFeedback()
+                return
+            }
+        } else if (!key.hasAction(behavior)) {
+            // 没有绑定该滑动的功能键(或字符键)不弹
+            return
+        }
+        val content = key.getPreviewText(behavior)
+        if (content.isEmpty()) {
+            if (behavior == KeyBehavior.CLICK) dismissKeyFeedback()
+            return
+        }
+        popup.listener.onPopupAction(
+            PopupAction.KeyFeedbackAction(
+                viewId = id,
+                content = content,
+                bounds = popupBounds(),
+                backColor = key.getBubbleBackColor(),
+                textColor = key.getBubbleTextColor(),
+                radius = key.roundCorner,
+            ),
+        )
     }
 
     /**
@@ -257,6 +290,11 @@ class KeyView(
         popup.listener.onPopupAction(
             PopupAction.DismissAction(id),
         )
+        dismissKeyFeedback()
+    }
+
+    private fun dismissKeyFeedback() {
+        popup.listener.onPopupAction(PopupAction.DismissKeyFeedbackAction)
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {

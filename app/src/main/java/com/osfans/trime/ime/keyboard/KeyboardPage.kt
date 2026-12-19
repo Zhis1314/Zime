@@ -248,6 +248,7 @@ class KeyboardPage(di: DI) :
                     config,
                     floating = isFloating,
                     floatingScalePercent = floatingScalePercent,
+                    keyboardId = target,
                 )
         val view =
             cached?.second
