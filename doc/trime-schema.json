@@ -966,6 +966,7 @@
             "name": { "type": "string" },
             "author": { "type": "string" },
             "ascii_mode": { "type": "integer" },
+            "ascii_mode_link": { "type": "string" },
             "width": { "type": "number" },
             "height": { "type": "number" },
             "lock": { "type": "boolean" },

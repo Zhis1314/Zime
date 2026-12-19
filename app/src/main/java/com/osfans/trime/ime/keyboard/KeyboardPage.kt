@@ -181,7 +181,22 @@ class KeyboardPage(di: DI) :
             it.onDetach()
             keyboardView.removeView(it)
         }
-        activeKeyboard?.lastAsciiMode = rime.run { statusCached }.isAsciiMode
+        val liveMode = rime.run { statusCached }.isAsciiMode
+        activeKeyboard?.let {
+            it.lastAsciiMode = liveMode
+            syncLinkedAsciiMode(it, liveMode)
+        }
+    }
+
+    /** Keeps the keyboard a layout follows in step with the live mode. */
+    private fun syncLinkedAsciiMode(
+        keyboard: Keyboard,
+        mode: Boolean,
+    ) {
+        keyboard.asciiModeLink?.let { link ->
+            lastAsciiModes[link] = mode
+            cachedKeyboards[link]?.first?.lastAsciiMode = mode
+        }
     }
 
     /** 计算键盘可用宽度：优先使用已测量的容器宽度，否则回退到系统窗口测量。 */
@@ -269,12 +284,17 @@ class KeyboardPage(di: DI) :
             // live mode and composition untouched.
             if (resetInputState) {
                 val currentMode = rime.run { statusCached }.isAsciiMode
-                val targetMode = if (it.resetAsciiMode) it.asciiMode else it.lastAsciiMode
-
-                if (currentMode != targetMode) {
-                    service.postRimeJob {
-                        commitComposition()
-                        setRuntimeOption("ascii_mode", targetMode)
+                if (it.asciiModeLink != null) {
+                    // Follow the live mode, but finish composition so that digits
+                    // are typed directly instead of selecting candidates.
+                    service.postRimeJob { commitComposition() }
+                } else {
+                    val targetMode = if (it.resetAsciiMode) it.asciiMode else it.lastAsciiMode
+                    if (currentMode != targetMode) {
+                        service.postRimeJob {
+                            commitComposition()
+                            setRuntimeOption("ascii_mode", targetMode)
+                        }
                     }
                 }
             }
@@ -548,9 +568,12 @@ class KeyboardPage(di: DI) :
                 }
             }
 
-            option == "ascii_mode" && !value.value -> {
-                // 回到中文时，释放 Shift 锁定
-                activeKeyboard?.resetShift()
+            option == "ascii_mode" -> {
+                if (!value.value) {
+                    // 回到中文时，释放 Shift 锁定
+                    activeKeyboard?.resetShift()
+                }
+                activeKeyboard?.let { syncLinkedAsciiMode(it, value.value) }
             }
         }
         currentKeyboardView?.invalidateAllKeys()

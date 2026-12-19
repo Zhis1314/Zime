@@ -90,6 +90,21 @@ class ThemeGoldenTest :
                     keyboard.keys[34].symbolTextSize shouldBe 15f
                 }
 
+                Then("the number keyboard reuses the 26-key layout and follows its ASCII mode") {
+                    val keyboard = theme.presetKeyboards.getValue("number")
+                    keyboard.name shouldBe "数字"
+                    keyboard.width shouldBe 10f
+                    keyboard.asciiModeLink shouldBe "default"
+                    keyboard.keys.size shouldBe 36
+                    keyboard.keys.first().click shouldBe KeyActionToken.Plain("1")
+                    keyboard.keys[21].click shouldBe KeyActionToken.Plain("Keyboard_bqrw")
+                    keyboard.keys[32].click shouldBe KeyActionToken.Plain("Keyboard_default")
+                }
+
+                Then("the symbol keyboard key keeps the 符号 label in both modes") {
+                    theme.presetKeys.getValue("Keyboard_bqrw").label shouldBe "符号"
+                }
+
                 Then("the two color schemes are the day/night pair") {
                     theme.presetColorSchemes.size shouldBe 2
                     val defaultScheme = theme.presetColorSchemes.getValue("default")

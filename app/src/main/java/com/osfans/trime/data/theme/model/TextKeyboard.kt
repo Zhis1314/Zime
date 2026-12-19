@@ -24,6 +24,7 @@ data class TextKeyboard(
     val columns: Int = 30,
     val asciiMode: Int = 1,
     val resetAsciiMode: Boolean = false,
+    val asciiModeLink: String = "",
     val labelTransform: LabelTransform = LabelTransform.NONE,
     val lock: Boolean = false,
     val asciiKeyboard: String = "",

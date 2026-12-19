@@ -377,6 +377,7 @@ object ThemeDiagnostics {
             listOf(
                 "import_preset" to keyboard.importPreset,
                 "ascii_keyboard" to keyboard.asciiKeyboard,
+                "ascii_mode_link" to keyboard.asciiModeLink,
                 "landscape_keyboard" to keyboard.landscapeKeyboard,
             ).forEach { (key, target) ->
                 if (target.isEmpty() || target in keyboards) return@forEach

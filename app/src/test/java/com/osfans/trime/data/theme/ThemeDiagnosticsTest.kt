@@ -264,6 +264,7 @@ class ThemeDiagnosticsTest :
                         name: letter
                         import_preset: nope
                         ascii_keyboard: also-nope
+                        ascii_mode_link: link-nope
                         landscape_keyboard: letter
                         keys: [{click: a}]
                     """.trimIndent(),
@@ -272,6 +273,7 @@ class ThemeDiagnosticsTest :
                     listOf(
                         Code.MISSING_KEYBOARD_REFERENCE to "preset_keyboards/letter/import_preset",
                         Code.MISSING_KEYBOARD_REFERENCE to "preset_keyboards/letter/ascii_keyboard",
+                        Code.MISSING_KEYBOARD_REFERENCE to "preset_keyboards/letter/ascii_mode_link",
                     )
             }
             Then("keyboards importing each other in a cycle are reported once") {

@@ -85,6 +85,9 @@ class Keyboard(
     /** Keyboard default ascii mode  */
     val asciiMode = selfConfig?.asciiMode == 1
     val resetAsciiMode = selfConfig?.resetAsciiMode ?: true
+
+    /** Keyboard whose live ASCII mode this layout follows, if any. */
+    val asciiModeLink: String? = selfConfig?.asciiModeLink?.takeIf { it.isNotEmpty() }
     var lastAsciiMode: Boolean = asciiMode
 
     val landscapeKeyboard: String? = selfConfig?.landscapeKeyboard
