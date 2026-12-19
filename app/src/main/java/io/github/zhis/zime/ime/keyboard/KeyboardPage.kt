@@ -195,7 +195,6 @@ class KeyboardPage(di: DI) :
     ) {
         keyboard.asciiModeLink?.let { link ->
             lastAsciiModes[link] = mode
-            cachedKeyboards[link]?.first?.lastAsciiMode = mode
         }
     }
 

@@ -20,13 +20,6 @@ import android.view.WindowManager
 import androidx.annotation.RequiresApi
 import timber.log.Timber
 
-/**
- * 键盘背后、和键盘等大的一块系统模糊面（安卓 12+）。
- *
- * 系统模糊按窗口算，直接给整屏透明的输入法窗口设半径会连键盘以外的画面一起糊掉。
- * 用 TYPE_APPLICATION_MEDIA 子窗口只覆盖键盘矩形，系统把它合成在输入法窗口之下，
- * 模糊只出现在键盘背后，键帽与文字仍由输入法自己画。
- */
 /** 系统模糊子窗口的接口，便于输入法视图在低版本上不直接引用 API 31 类。 */
 internal interface GlassBlurWindow {
     fun setRegion(bounds: Rect?)
@@ -47,11 +40,17 @@ internal interface GlassBlurWindow {
     fun dispose()
 }
 
+/**
+ * 键盘背后、和键盘等大的一块系统模糊面（安卓 12+）。
+ *
+ * 系统模糊按窗口算，直接给整屏透明的输入法窗口设半径会连键盘以外的画面一起糊掉。
+ * 用 TYPE_APPLICATION_MEDIA 子窗口只覆盖键盘矩形，系统把它合成在输入法窗口之下，
+ * 模糊只出现在键盘背后，键帽与文字仍由输入法自己画。
+ */
 @Suppress("DEPRECATION")
 @RequiresApi(Build.VERSION_CODES.S)
 internal class ImeGlassBlurWindow(
     private val context: Context,
-    private val role: String = "keyboard",
 ) : GlassBlurWindow {
     private var dialog: Dialog? = null
     private var background: GradientDrawable? = null
@@ -163,7 +162,7 @@ internal class ImeGlassBlurWindow(
             layoutInDisplayCutoutMode =
                 WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
             setFitInsetsTypes(0)
-            setTitle("Zime keyboard blur: $role")
+            setTitle("Zime keyboard blur")
         }
         window.decorView.setPadding(0, 0, 0, 0)
         window.decorView.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS

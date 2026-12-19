@@ -33,8 +33,7 @@ class CandidateUi(
         }
 
     // 顶部圆角裁掉了两侧的角，候选词需要内缩避免贴到圆弧上。
-    private val cornerInset =
-        if (KeyboardGlass.roundedTop) ctx.dp(KeyboardGlass.TOP_CORNER_RADIUS_DP / 2f).toInt() else 0
+    private val cornerInset = ctx.dp(KeyboardGlass.TOP_CORNER_RADIUS_DP / 2f).toInt()
 
     override val root =
         ctx.constraintLayout {

@@ -65,7 +65,10 @@ class ThemePrefs(
         )
 
     companion object {
-        /** The only shipped theme; see [io.github.zhis.zime.data.theme.ThemeManager.getAllThemes]. */
+        /**
+         * The built-in default theme; [io.github.zhis.zime.data.theme.ThemeManager.getAllThemes]
+         * also lists user themes.
+         */
         const val DEFAULT_THEME = "tongwenfeng"
         const val SELECTED_THEME = "selected_theme"
         const val NORMAL_MODE_COLOR = "normal_mode_color"

@@ -65,7 +65,7 @@ while read -l line
     test -z "$line"; and continue
     string match -q '#*' -- $line; and continue
 
-    set -l kv (string split -m 1 '=' -- $line)
+    set -l kv (string split -m 1 '=' -- "$line")
     test (count $kv) -eq 2; or continue
 
     set -l k (string trim -- $kv[1])

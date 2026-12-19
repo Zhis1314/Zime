@@ -138,7 +138,7 @@ class InputBarDelegate(override val di: DI) :
             if (action.isNotEmpty()) {
                 commonKeyboardActionListener.listener.onAction(theme.resolveAction(action))
             } else {
-                navigator.open(InputRoute.Switches)
+                navigator.open(InputRoute.Clipboard())
             }
         }.apply {
             hideKeyboardButton.apply {

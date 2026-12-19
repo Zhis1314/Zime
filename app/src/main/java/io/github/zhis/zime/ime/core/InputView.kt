@@ -50,6 +50,7 @@ import io.github.zhis.zime.ime.page.InputRoute
 import io.github.zhis.zime.ime.page.TrimeInputPageFactory
 import io.github.zhis.zime.ime.popup.PopupDelegate
 import io.github.zhis.zime.ime.symbol.LiquidPage
+import java.util.function.Consumer
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.kodein.di.DI
@@ -95,7 +96,7 @@ class InputView(
     private val prefs = AppPrefs.defaultInstance()
 
     private var glassBlurWindow: GlassBlurWindow? = null
-    private var blurAvailabilityListener: java.util.function.Consumer<Boolean>? = null
+    private var blurAvailabilityListener: Consumer<Boolean>? = null
 
     private val globalLayoutListener = ViewTreeObserver.OnGlobalLayoutListener { updateGlassWindow() }
 
@@ -108,17 +109,13 @@ class InputView(
             ) {
                 val width = view.width
                 val height = view.height
-                if (!KeyboardGlass.roundedTop || floatingKeyboard.isActive || width <= 0 || height <= 0) {
+                if (floatingKeyboard.isActive || width <= 0 || height <= 0) {
                     outline.setRect(0, 0, width, height)
                     return
                 }
                 val radius =
                     (KeyboardGlass.TOP_CORNER_RADIUS_DP * resources.displayMetrics.density)
                         .coerceAtMost(minOf(width, height) / 2f)
-                if (radius <= 0f) {
-                    outline.setRect(0, 0, width, height)
-                    return
-                }
                 val path =
                     Path().apply {
                         moveTo(0f, radius)
@@ -263,14 +260,8 @@ class InputView(
         refreshKeyboardBackground()
         floatingKeyboard.refreshColors()
         popup.refreshColors()
-        inputBar.refreshColors()
         preedit.refreshColors()
-        // Restyles every page that has a view, including the ones cached below
-        // the current route; a page built later picks up the new scheme itself.
-        pageHost.refreshColors()
-        keyboardPage.refreshColors()
-        applyKeyboardShape()
-        updateGlassWindow()
+        refreshGlassOverlays()
     }
 
     /** Samples `keyboard_background` for the current keyboard size. */
@@ -279,7 +270,6 @@ class InputView(
         val height = keyboardView.height
         if (width <= 0 || height <= 0) return
         keyboardBackground.imageDrawable = scope.drawable("keyboard_background", width, height)
-        keyboardBackground.alpha = KeyboardGlass.backgroundAlpha
     }
 
     private fun updateGlassState() {
@@ -295,7 +285,13 @@ class InputView(
         if (!keyboardViewReady) return
         updateGlassState()
         applyGlassAlpha()
+        refreshGlassOverlays()
+    }
+
+    private fun refreshGlassOverlays() {
         inputBar.refreshColors()
+        // Restyles every page that has a view, including the ones cached below
+        // the current route; a page built later picks up the new scheme itself.
         pageHost.refreshColors()
         keyboardPage.refreshColors()
         applyKeyboardShape()
@@ -305,9 +301,8 @@ class InputView(
     /** Top corners are clipped only while docked; the floating card owns its own outline. */
     private fun applyKeyboardShape() {
         if (!keyboardViewReady || floatingKeyboard.isActive) return
-        val rounded = KeyboardGlass.roundedTop
-        keyboardView.clipToOutline = rounded
-        keyboardView.outlineProvider = if (rounded) keyboardTopOutlineProvider else null
+        keyboardView.clipToOutline = true
+        keyboardView.outlineProvider = keyboardTopOutlineProvider
         keyboardView.invalidateOutline()
     }
 

@@ -175,7 +175,8 @@ class KeyFeedbackUi(
         canvas.drawText(content, headLeft + headWidth / 2f, centerY, textPaint)
     }
 
-    private fun headWidthFor(width: Float): Float = max(width * headWidthFactor, width + headMinExtraWidth).coerceAtMost(headMaxWidth.toFloat())
+    private fun headWidthFor(width: Float): Float =
+        max(width * headWidthFactor, width + headMinExtraWidth).coerceAtMost(headMaxWidth.toFloat())
 
     fun bind(
         content: String,

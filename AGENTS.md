@@ -6,6 +6,9 @@
 - Gradle 使用"/storage/Disk_1/App/gradle/bin/gradle"
 - 运行"./Build.fish"可一键出包
 
+# 合并
+- 上游更新时工作流见:"./docs/upstream-sync.md"
+
 # git push
 - "./PAT.txt"里面存放着该仓库的密钥
 - 提交前必须让用户审阅一次标题和正文

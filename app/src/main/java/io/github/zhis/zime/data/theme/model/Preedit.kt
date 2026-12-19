@@ -10,8 +10,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class Preedit(
     val horizontalPadding: Int = 8,
-    val topStartRadius: Float = 0f,
-    val topEndRadius: Float = 0f,
     val alpha: Float = 0.8f,
     val foreground: Foreground = Foreground(),
 ) {

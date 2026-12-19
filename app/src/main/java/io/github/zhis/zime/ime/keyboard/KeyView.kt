@@ -8,7 +8,6 @@ package io.github.zhis.zime.ime.keyboard
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
@@ -68,6 +67,8 @@ class KeyView(
     private var cachedSymbolLines: List<String> = emptyList()
     private var iconColorFilter: PorterDuffColorFilter? = null
     private var iconColorFilterColor = 0
+    private var emojiColorFilter: PorterDuffColorFilter? = null
+    private var emojiColorFilterColor = 0
 
     fun updateBounds() {
         val (x, y) = cachedLocation.also { getLocationInWindow(it) }
@@ -361,7 +362,7 @@ class KeyView(
         } else {
             textPaint.apply {
                 color = textColor
-                colorFilter = if (label.hasEmoji()) emojiColorFilter else null
+                colorFilter = if (label.hasEmoji()) emojiFilterFor(textColor) else null
                 this.textSize = textSize
                 typeface = theme.fonts.key
                 isFakeBoldText = keyboardView.keyTextBold
@@ -439,8 +440,10 @@ class KeyView(
         } else {
             symbolPaint.apply {
                 color = textColor
+                colorFilter = if (text.hasEmoji()) emojiFilterFor(textColor) else null
                 this.textSize = textSize
                 typeface = theme.fonts.symbol
+                // 顶部符号居中，底部提示贴近右侧。
                 textAlign = if (isTop) Paint.Align.CENTER else Paint.Align.RIGHT
             }
 
@@ -475,17 +478,22 @@ class KeyView(
         }
     }
 
+    /** 彩色 emoji 不跟随 paint.color，用当前文字色的 SRC_IN 滤镜将其单色化。 */
+    private fun emojiFilterFor(color: Int): PorterDuffColorFilter {
+        if (emojiColorFilter == null || emojiColorFilterColor != color) {
+            emojiColorFilterColor = color
+            emojiColorFilter = PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN)
+        }
+        return emojiColorFilter!!
+    }
+
     private fun String.hasEmoji(): Boolean {
         var i = 0
         while (i < length) {
             val cp = codePointAt(i)
-            if (cp in 0x1F000..0x1FAFF) return true
+            if (cp in 0x2600..0x27BF || cp in 0x1F000..0x1FAFF) return true
             i += Character.charCount(cp)
         }
         return false
-    }
-
-    private companion object {
-        val emojiColorFilter = PorterDuffColorFilter(Color.BLACK, PorterDuff.Mode.SRC_IN)
     }
 }

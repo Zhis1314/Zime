@@ -73,10 +73,15 @@ class Key(
 
     private val label = keyDef?.label ?: ""
     private val labelSymbol = keyDef?.labelSymbol ?: ""
-    private val hintZh = keyDef?.hint ?: ""
-    private val hintEn = keyDef?.hintAscii ?: ""
+    private val hintDefault = keyDef?.hint ?: ""
+    private val hintAscii = keyDef?.hintAscii ?: ""
+
+    /** 当前输入模式对应的提示；按需查询，连接尚未就绪时退回默认提示。 */
     val hint: String
-        get() = if (hintEn.isNotEmpty() && rime.run { statusCached }.isAsciiMode) hintEn else hintZh
+        get() = if (hintAscii.isNotEmpty() && isLiveAsciiMode()) hintAscii else hintDefault
+
+    private fun isLiveAsciiMode(): Boolean =
+        RimeDaemon.getFirstConnectionOrNull()?.run { statusCached.isAsciiMode } == true
     val popup = keyDef?.popup ?: emptyList()
 
     val keyTextSize: Float = keyDef?.keyTextSize ?: 0f

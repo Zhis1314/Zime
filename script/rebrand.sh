@@ -23,27 +23,38 @@ NEW_PKG='io.github.zhis.zime'
 OLD_REL='com/osfans/trime'
 NEW_REL='io/github/zhis/zime'
 
+# Recursively move files from an old upstream tree into an existing new tree.
+merge_tree() {
+  local old="$1" new="$2" item name
+  for item in "$old"/*; do
+    [ -e "$item" ] || continue
+    name="$(basename "$item")"
+    if [ -d "$item" ] && [ -d "$new/$name" ]; then
+      merge_tree "$item" "$new/$name"
+    elif [ -e "$new/$name" ]; then
+      echo "CONFLICT: $new/$name exists (upstream modify + rename); resolve manually"
+    else
+      git mv "$item" "$new/$name"
+      echo "moved : $item -> $new/$name"
+    fi
+  done
+}
+
 # Move a com/osfans/trime tree under a source root to io/github/zhis/zime.
 move_tree() {
-  local root="$1" item name
-  [ -d "$root/$OLD_REL" ] || return 0
+  local root="$1"
+  local old="$root/$OLD_REL"
+  local new="$root/$NEW_REL"
+  [ -d "$old" ] || return 0
   mkdir -p "$root/${NEW_REL%/*}"
-  if [ ! -e "$root/$NEW_REL" ]; then
-    git mv "$root/$OLD_REL" "$root/$NEW_REL"
-    echo "moved : $root/$OLD_REL -> $root/$NEW_REL"
+  if [ ! -e "$new" ]; then
+    git mv "$old" "$new"
+    echo "moved : $old -> $new"
     return 0
   fi
   # New tree already exists (Zime's): move upstream leftovers in, report clashes.
-  for item in "$root/$OLD_REL"/*; do
-    [ -e "$item" ] || continue
-    name="$(basename "$item")"
-    if [ -e "$root/$NEW_REL/$name" ]; then
-      echo "CONFLICT: $root/$NEW_REL/$name exists (upstream modify + rename); resolve manually"
-    else
-      git mv "$item" "$root/$NEW_REL/$name"
-    fi
-  done
-  find "$root/$OLD_REL" -depth -type d -empty -delete 2>/dev/null || true
+  merge_tree "$old" "$new"
+  find "$old" -depth -type d -empty -delete 2>/dev/null || true
 }
 
 for root in app/src/main/java app/src/test/java codegen/src/main/java; do

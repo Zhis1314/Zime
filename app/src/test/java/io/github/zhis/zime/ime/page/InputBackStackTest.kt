@@ -55,7 +55,7 @@ class InputBackStackTest :
         Given("a reset to the keyboard") {
             val stack = InputBackStack()
             stack.push(InputRoute.Clipboard(0))
-            stack.push(InputRoute.Switches)
+            stack.push(InputRoute.Liquid)
 
             When("the stack is reset") {
                 val disposed = stack.reset(InputRoute.Keyboard)
@@ -65,7 +65,7 @@ class InputBackStackTest :
                         listOf(
                             InputRoute.Keyboard,
                             InputRoute.Clipboard(0),
-                            InputRoute.Switches,
+                            InputRoute.Liquid,
                         )
                     stack.current shouldBe InputRoute.Keyboard
                     stack.depth shouldBe 1
@@ -78,13 +78,13 @@ class InputBackStackTest :
             stack.push(InputRoute.Candidates, maxDepth = 2)
 
             When("a third page is pushed") {
-                val dropped = stack.push(InputRoute.Switches, maxDepth = 2)
+                val dropped = stack.push(InputRoute.Liquid, maxDepth = 2)
 
                 Then("the oldest page above the root leaves, and the root stays") {
                     dropped shouldContainExactly listOf(InputRoute.Candidates)
-                    stack.current shouldBe InputRoute.Switches
+                    stack.current shouldBe InputRoute.Liquid
                     stack.depth shouldBe 2
-                    stack.pop() shouldBe InputRoute.Switches
+                    stack.pop() shouldBe InputRoute.Liquid
                     stack.current shouldBe InputRoute.Keyboard
                     stack.pop() shouldBe null
                 }

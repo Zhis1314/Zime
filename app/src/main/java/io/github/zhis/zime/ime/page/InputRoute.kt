@@ -25,7 +25,5 @@ sealed interface InputRoute {
         val sensitive: Boolean = false,
     ) : InputRoute
 
-    data object Switches : InputRoute
-
     data object Candidates : InputRoute
 }
