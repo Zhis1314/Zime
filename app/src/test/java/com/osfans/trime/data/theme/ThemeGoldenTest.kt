@@ -47,7 +47,7 @@ class ThemeGoldenTest :
 
                 Then("enter labels are decoded") {
                     val enterLabel = theme.style.enterLabels
-                    enterLabel.go shouldBe "前往"
+                    enterLabel.go shouldBe ">"
                     enterLabel.done shouldBe "完成"
                     enterLabel.default shouldBe "Enter"
                 }
@@ -70,7 +70,8 @@ class ThemeGoldenTest :
                     keyboard.author shouldBe "暖暖"
                     keyboard.width shouldBe 10f
                     keyboard.asciiMode shouldBe 0
-                    keyboard.keyboardHeight shouldBe 212
+                    keyboard.keyboardHeight shouldBe 204
+                    keyboard.keyboardHeightLand shouldBe 162
                     keyboard.horizontalGap shouldBe 6
                     keyboard.verticalGap shouldBe 12
                     keyboard.keys.size shouldBe 36
@@ -84,6 +85,9 @@ class ThemeGoldenTest :
                     // 底栏首键（数字键）单独调低行高
                     keyboard.keys[32].click shouldBe KeyActionToken.Plain("Keyboard_number")
                     keyboard.keys[32].height shouldBe 44f
+                    // 地球键长按打开符号键盘，空格角标放大
+                    keyboard.keys[33].longClick shouldBe KeyActionToken.Plain("Keyboard_bqrw")
+                    keyboard.keys[34].symbolTextSize shouldBe 15f
                 }
 
                 Then("the two color schemes are the day/night pair") {

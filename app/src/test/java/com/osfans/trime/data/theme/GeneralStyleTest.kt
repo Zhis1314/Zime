@@ -47,6 +47,8 @@ class GeneralStyleTest :
                     style.labelTextSize shouldBe 22f
                     style.keyboardHeight shouldBe 250
                     style.keyboardHeightLand shouldBe 200
+                    style.keyboardPadding shouldBe 4
+                    style.keyboardPaddingLand shouldBe 4
                 }
 
                 Then("fonts declared as a single scalar decode to a single element") {
