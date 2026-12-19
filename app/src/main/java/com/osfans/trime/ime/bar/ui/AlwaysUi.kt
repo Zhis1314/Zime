@@ -47,14 +47,15 @@ class AlwaysUi(
 
     val inlineSuggestionsUi = InlineSuggestionsUi(ctx)
 
+    // 保持 VISIBLE + 全透明：ViewGroup 只向 VISIBLE 子视图分发触摸，INVISIBLE 会丢失触发
     val hideKeyboardButton =
         ToolButton(ctx, R.drawable.ic_baseline_arrow_drop_down_24, scope).apply {
-            visibility = View.INVISIBLE
+            alpha = 0f
         }
 
     val menuButton =
         ToolButton(ctx, R.drawable.ic_baseline_more_horiz_24, scope).apply {
-            visibility = View.INVISIBLE
+            alpha = 0f
             setOnClickListener { onButtonClick?.invoke("") }
         }
 

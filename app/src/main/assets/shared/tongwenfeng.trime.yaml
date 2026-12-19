@@ -175,8 +175,8 @@ preset_color_schemes:
     name: "日间配色"  #方案名称
     author: 风花絮 #作者信息
     dark_scheme: night #跟随系统深浅色时的夜间方案
-    back_color: *color2 #候选区背景状态栏
-    candidate_separator_color: *color2 #候选分割背景
+    back_color: *color3 #候选区背景状态栏
+    candidate_separator_color: *color3 #候选分割背景
     candidate_text_color: *color1 #候选文本
     comment_text_color: *color3 #提示
     hilited_back_color: *color2 #高亮编码背景
@@ -516,7 +516,7 @@ preset_keyboards:
       - {click: BackSpace2, swipe_up: Clear_input, width: 12.5, key_back_color: bbs, key_text_color: tbs}
 
       - {click: Keyboard_number, height: 44, width: 12.5, key_back_color: bgn, key_text_color: tgn}
-      - {click: Ascii_switch, long_click: Keyboard_bqrw, width: 12.5, key_back_color: bgn, key_text_color: tgn}
+      - {click: Ascii_switch, label_symbol: " ", long_click: Keyboard_bqrw, width: 12.5, key_back_color: bgn, key_text_color: tgn}
       - {click: space, hint: zh, hint_ascii: en, key_symbol_color: corner, key_hint_offset_x: -4, symbol_text_size: '15', swipe_left: "Left", swipe_right: "Right", width: 50, key_back_color: bkg, key_text_color: tkg}
       - {click: Return, composing: Return1, width: 25, key_back_color: benter, key_text_color: tenter}
 
@@ -3397,7 +3397,7 @@ preset_keys:
   clipboard_window: { label: "剪贴", send: FUNCTION, command: "clipboard_window", option: '0' } #0剪贴板，1收藏夹
   # rime状态
   Mode_switch: {toggle: ascii_mode, functional: false, send: SWITCH_CHARSET, states: [ 中文, 西文 ]}
-  Ascii_switch: {label: 🌐, toggle: ascii_mode, functional: false, send: SWITCH_CHARSET}
+  Ascii_switch: {label: "ic@web", toggle: ascii_mode, functional: false, send: SWITCH_CHARSET}
   Zenkaku_Hankaku: {toggle: full_shape, send: SWITCH_CHARSET, states: [ 半角, 全角 ]}
   Henkan: {toggle: simplification, send: SWITCH_CHARSET, states: [ 漢字, 汉字 ]}
   Charset_switch: {toggle: extended_charset, send: SWITCH_CHARSET, states: [ 常用, 增广 ]}
