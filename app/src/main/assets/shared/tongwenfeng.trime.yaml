@@ -154,17 +154,17 @@ fallback_colors:
 colors:
   1: &black 0xff000000            #纯黑
   2: &white 0xffffffff            #纯白
-  3: &day_keyboard 0xffdcdee3     #日间键盘底色
+  3: &day_keyboard 0xffe1e1e1     #日间键盘底色
   4: &day_key 0xffffffff          #日间键帽底色
-  5: &day_pressed 0xffd1d2d2      #日间键帽按下底色
-  6: &day_candidate 0xffc7c9d0    #日间选中候选底色
-  7: &day_corner 0xffbebcbd       #日间空格角标颜色
-  8: &day_bubble 0xffebebeb       #日间气泡底色
+  5: &day_pressed 0xffd2d2d2      #日间键帽按下底色
+  6: &day_candidate 0xffc8c8c8    #日间选中候选底色
+  7: &day_corner 0xffbebebe       #日间空格角标颜色
+  8: &day_bubble 0xfff0f0f0       #日间气泡底色
   9: &night_keyboard 0xff1a1a1a   #夜间键盘底色
   10: &night_key 0xff000000       #夜间键帽底色
-  11: &night_pressed 0xff7c7d7c   #夜间键帽按下底色
-  12: &night_bubble 0xff4a4b4b    #夜间气泡底色
-  13: &night_candidate 0xff3c3c3e #夜间选中候选底色
+  11: &night_pressed 0xff7d7d7d   #夜间键帽按下底色
+  12: &night_bubble 0xff4b4b4b    #夜间气泡底色
+  13: &night_candidate 0xff3c3c3c #夜间选中候选底色
   14: &night_corner 0xffebebeb    #夜间空格角标颜色
   
 #配色方案
