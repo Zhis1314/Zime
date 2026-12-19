@@ -16,6 +16,7 @@ import android.graphics.drawable.GradientDrawable
 import android.view.KeyEvent
 import com.mikepenz.iconics.IconicsDrawable
 import com.mikepenz.iconics.utils.sizeDp
+import io.github.zhis.zime.R
 import io.github.zhis.zime.data.theme.Theme
 import io.github.zhis.zime.ime.core.KeyboardGlass
 import io.github.zhis.zime.ime.core.TrimeInputMethodService
@@ -55,6 +56,9 @@ class KeyView(
 
     private var cachedIcon: IconicsDrawable? = null
     private var cachedIconName: String? = null
+    private val shiftIconNormal by lazy { context.getDrawable(R.drawable.ic_shift_normal)!! }
+    private val shiftIconActive by lazy { context.getDrawable(R.drawable.ic_shift_active)!! }
+    private val shiftIconLocked by lazy { context.getDrawable(R.drawable.ic_shift_locked)!! }
 
     private val cachedLocation = intArrayOf(0, 0)
     private val cachedBounds = Rect()
@@ -321,7 +325,11 @@ class KeyView(
         }
 
         if (label.isNotEmpty()) {
-            drawLabel(canvas, label)
+            if (label == "⇧" && key.isShift) {
+                drawShiftIcon(canvas)
+            } else {
+                drawLabel(canvas, label)
+            }
         }
 
         val symbol = key.symbolLabel
@@ -379,6 +387,27 @@ class KeyView(
 
             canvas.drawText(label, centerX + sp(key.keyTextOffsetX), centerY + adjustmentY + sp(key.keyTextOffsetY), textPaint)
         }
+    }
+
+    private fun drawShiftIcon(canvas: Canvas) {
+        val icon = when {
+            key.isOn -> shiftIconLocked
+            keyboard.isShifted -> shiftIconActive
+            else -> shiftIconNormal
+        }
+        val textSize = sp(key.keyTextSize.takeIf { it > 0 } ?: keyboardView.keyTextSize)
+        val size = textSize.roundToInt()
+        val halfSize = size / 2f
+        val centerX = (width - paddingLeft - paddingRight) / 2f + paddingLeft + sp(key.keyTextOffsetX)
+        val centerY = (height - paddingTop - paddingBottom) / 2f + paddingTop + sp(key.keyTextOffsetY)
+        icon.setTint(key.getTextColor())
+        icon.setBounds(
+            (centerX - halfSize).roundToInt(),
+            (centerY - halfSize).roundToInt(),
+            (centerX + halfSize).roundToInt(),
+            (centerY + halfSize).roundToInt(),
+        )
+        icon.draw(canvas)
     }
 
     private fun drawIcon(
