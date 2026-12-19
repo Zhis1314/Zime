@@ -152,8 +152,6 @@ class Key(
 
     private val keyBackground by schemeColor { getDrawable({ keyBackColor }, "key_back_color") }
     private val keyBackFillColor by schemeColor { getColor({ keyBackColor }, "key_back_color") }
-    private val offKeyBackFillColor by schemeColor { getColor("off_key_back_color", keyBackFillColor) }
-    private val onKeyBackFillColor by schemeColor { getColor("on_key_back_color", keyBackFillColor) }
     private val offKeyBackground by schemeColor { getDrawable("off_key_back_color") ?: keyBackground }
     private val onKeyBackground by schemeColor { getDrawable("on_key_back_color") ?: keyBackground }
     private val hlKeyBackground by schemeColor { getDrawable({ hilitedKeyBackColor }, "hilited_key_back_color") }
@@ -350,18 +348,10 @@ class Key(
         else -> if (isPressed) hlKeyBorderColor else keyBorderColor
     }
 
-    /** 按键气泡的底色：键帽原本的底色。 */
-    fun getBubbleBackColor(): Int = when (appearanceType) {
-        2 -> onKeyBackFillColor
-        1 -> keyDef?.keyBackColor.takeIf { !it.isNullOrEmpty() }?.let { keyBackFillColor } ?: offKeyBackFillColor
-        else -> keyBackFillColor
-    }
+    /** 按键气泡的底色与文字色沿用预览提示(preview_*)的配色。 */
+    fun getBubbleBackColor(): Int = getColor("preview_back_color", keyBackFillColor)
 
-    fun getBubbleTextColor(): Int = when (appearanceType) {
-        2 -> onKeyTextColor
-        1 -> getColor(keyDef?.keyTextColor ?: "", offKeyTextColor)
-        else -> keyTextColor
-    }
+    fun getBubbleTextColor(): Int = getColor("preview_text_color", keyTextColor)
 
     /** 字符键(字母、数字、符号)按下时弹气泡；功能键只在滑动时弹。 */
     val isCharacterKey: Boolean

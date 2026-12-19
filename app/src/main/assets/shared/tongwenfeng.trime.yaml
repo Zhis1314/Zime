@@ -152,119 +152,119 @@ fallback_colors:
 
 #颜色
 colors:
-  1: &color1 0xff000000 
-  2: &color2 0xffffffff 
-  3: &color3 0xffe2e4e7 
-  4: &color4 0xffacb2c2 
-  5: &color5 0xff1f1f1f 
-  6: &color6 0xff3266a0 
-  7: &color7 0x00 
-  8: &color8 0xff838383 
-  9: &color9 0xffbdbfc1 
-  10: &color10 0xffcecfd0 
-  11: &color11 0xff444444 
-  12: &color12 0xff666666 
-  13: &color13 0xff5c5c5c 
-  14: &color14 0xff333333 
+  1: &black 0xff000000            #纯黑
+  2: &white 0xffffffff            #纯白
+  3: &day_keyboard 0xffdcdee3     #日间键盘底色
+  4: &day_key 0xffffffff          #日间键帽底色
+  5: &day_pressed 0xffd1d2d2      #日间键帽按下底色
+  6: &day_candidate 0xffc7c9d0    #日间选中候选底色
+  7: &day_corner 0xffbebcbd       #日间空格角标颜色
+  8: &day_bubble 0xffebebeb       #日间气泡底色
+  9: &night_keyboard 0xff1a1a1a   #夜间键盘底色
+  10: &night_key 0xff000000       #夜间键帽底色
+  11: &night_pressed 0xff7c7d7c   #夜间键帽按下底色
+  12: &night_bubble 0xff4a4b4b    #夜间气泡底色
+  13: &night_candidate 0xff3c3c3e #夜间选中候选底色
+  14: &night_corner 0xffebebeb    #夜间空格角标颜色
   
 #配色方案
 preset_color_schemes:
   default:
     name: "日间配色"  #方案名称
-    author: 风花絮 #作者信息
+    author: AAPL #作者信息
     dark_scheme: night #跟随系统深浅色时的夜间方案
-    back_color: *color3 #候选区背景状态栏
-    candidate_separator_color: *color3 #候选分割背景
-    candidate_text_color: *color1 #候选文本
-    comment_text_color: *color3 #提示
-    hilited_back_color: *color2 #高亮编码背景
-    hilited_candidate_back_color: *color6 #高亮候选背景
-    hilited_candidate_text_color: *color1 #高亮候选文本
-    hilited_comment_text_color: *color1 #高亮提示
-    hilited_key_back_color: *color9 #高亮按键背景
-    hilited_key_symbol_color: *color1 #高亮按键符号
-    hilited_key_text_color: *color1 #高亮按键文本
-    hilited_off_key_back_color: *color2 #高亮按键关闭状态背景
-    hilited_off_key_text_color: *color1 #高亮按键关闭状态文本
-    hilited_text_color: *color1 #高亮编码
-    key_back_color: *color2 #按键背景
-    key_symbol_color: *color8 #按键符号
-    key_text_color: *color1 #按键文本
-    keyboard_back_color: *color3 #键盘背景
-    label_color: *color6 #标签
-    off_key_back_color: *color4  #按键关闭状态背景
-    off_key_text_color: *color8 #按键关闭状态文本
-    preview_back_color: *color4 #按键提示背景
-    preview_text_color: *color6 #按键提示文本
-    text_color: *color6 #编码
-    text_back_color: *color2 #编码区背景
-    bkg: *color2 #空格键背景色
-    tkg: *color1 #空格键文字颜色
-    benter: *color2 #回车键背景色
-    tenter: *color1 #回车键文字颜色
-    bgn: *color2 #功能键背景色
-    tgn: *color1 #功能键文字颜色
-    bbs: *color2 #退格键背景色
-    tbs: *color1 #退格键文字颜色
-    baoe: *color2 #aoeiu背景色
-    taoe: *color1 #aoeiu文字颜色
-    bh1: *color2 #第一行背景色
-    th1: *color1 #第一行文字颜色
-    bh2: *color2 #第二行背景色
-    th2: *color1 #第二行文字颜色
-    bh3: *color2 #第三行背景色
-    th3: *color1 #第三行文字颜色
-    bh4: *color2 #第四行背景色
-    th4: *color1 #第四行文字颜色
-    corner: *color10 #空格键右下角标颜色
+    back_color: *day_keyboard #候选区背景状态栏
+    candidate_separator_color: *day_keyboard #候选分割背景
+    candidate_text_color: *black #候选文本
+    comment_text_color: *black #提示
+    hilited_back_color: *day_key #高亮编码背景
+    hilited_candidate_back_color: *day_candidate #高亮候选背景
+    hilited_candidate_text_color: *black #高亮候选文本
+    hilited_comment_text_color: *black #高亮提示
+    hilited_key_back_color: *day_pressed #高亮按键背景
+    hilited_key_symbol_color: *black #高亮按键符号
+    hilited_key_text_color: *black #高亮按键文本
+    hilited_off_key_back_color: *day_pressed #高亮按键关闭状态背景
+    hilited_off_key_text_color: *black #高亮按键关闭状态文本
+    hilited_text_color: *black #高亮编码
+    key_back_color: *day_key #按键背景
+    key_symbol_color: *black #按键符号
+    key_text_color: *black #按键文本
+    keyboard_back_color: *day_keyboard #键盘背景
+    label_color: *black #标签
+    off_key_back_color: *day_key  #按键关闭状态背景
+    off_key_text_color: *black #按键关闭状态文本
+    preview_back_color: *day_bubble #按键气泡背景
+    preview_text_color: *black #按键气泡文本
+    text_color: *black #编码
+    text_back_color: *day_key #编码区背景
+    bkg: *day_key #空格键背景色
+    tkg: *black #空格键文字颜色
+    benter: *day_key #回车键背景色
+    tenter: *black #回车键文字颜色
+    bgn: *day_key #功能键背景色
+    tgn: *black #功能键文字颜色
+    bbs: *day_key #退格键背景色
+    tbs: *black #退格键文字颜色
+    baoe: *day_key #aoeiu背景色
+    taoe: *black #aoeiu文字颜色
+    bh1: *day_key #第一行背景色
+    th1: *black #第一行文字颜色
+    bh2: *day_key #第二行背景色
+    th2: *black #第二行文字颜色
+    bh3: *day_key #第三行背景色
+    th3: *black #第三行文字颜色
+    bh4: *day_key #第四行背景色
+    th4: *black #第四行文字颜色
+    corner: *day_corner #空格键右下角标颜色
   night:
     name: "夜间配色"  #方案名称
-    author: 风花絮 #作者信息
+    author: AAPL #作者信息
     light_scheme: default #跟随系统深浅色时的日间方案
-    back_color: *color5 #候选区背景状态栏
-    candidate_separator_color: *color5 #候选分割背景
-    candidate_text_color: *color2 #候选文本
-    comment_text_color: *color8 #提示
-    hilited_back_color: *color5 #高亮编码背景
-    hilited_candidate_back_color: *color12 #高亮候选背景
-    hilited_candidate_text_color: *color2 #高亮候选文本
-    hilited_comment_text_color: *color2 #高亮提示
-    hilited_key_back_color: *color12 #高亮按键背景
-    hilited_key_symbol_color: *color2 #高亮按键符号
-    hilited_key_text_color: *color2 #高亮按键文本
-    hilited_off_key_back_color: *color11 #高亮按键关闭状态背景
-    hilited_off_key_text_color: *color2 #高亮按键关闭状态文本
-    hilited_text_color: *color2 #高亮编码
-    key_back_color: *color11 #按键背景
-    key_symbol_color: *color8 #按键符号
-    key_text_color: *color2 #按键文本
-    keyboard_back_color: *color5 #键盘背景
-    label_color: *color8 #标签
-    off_key_back_color: *color14 #按键关闭状态背景
-    off_key_text_color: *color8 #按键关闭状态文本
-    preview_back_color: *color14 #按键提示背景
-    preview_text_color: *color2 #按键提示文本
-    text_color: *color8 #编码
-    text_back_color: *color5 #编码区背景
-    bkg: *color11 #空格键背景色
-    tkg: *color2 #空格键文字颜色
-    benter: *color6 #回车键背景色
-    tenter: *color2 #回车键文字颜色
-    bgn: *color14 #功能键背景色
-    tgn: *color2 #功能键文字颜色
-    bbs: *color14 #退格键背景色
-    tbs: *color2 #退格键文字颜色
-    baoe: *color11 #aoeiu背景色
-    taoe: *color2 #aoeiu文字颜色
-    bh1: *color11 #第一行背景色
-    th1: *color2 #第一行文字颜色
-    bh2: *color11 #第二行背景色
-    th2: *color2 #第二行文字颜色
-    bh3: *color11 #第三行背景色
-    th3: *color2 #第三行文字颜色
-    bh4: *color11 #第四行背景色
-    th4: *color2 #第四行文字颜色
-    corner: *color13 #空格键右下角标颜色
+    back_color: *night_keyboard #候选区背景状态栏
+    candidate_separator_color: *night_keyboard #候选分割背景
+    candidate_text_color: *white #候选文本
+    comment_text_color: *white #提示
+    hilited_back_color: *night_key #高亮编码背景
+    hilited_candidate_back_color: *night_candidate #高亮候选背景
+    hilited_candidate_text_color: *white #高亮候选文本
+    hilited_comment_text_color: *white #高亮提示
+    hilited_key_back_color: *night_pressed #高亮按键背景
+    hilited_key_symbol_color: *white #高亮按键符号
+    hilited_key_text_color: *white #高亮按键文本
+    hilited_off_key_back_color: *night_pressed #高亮按键关闭状态背景
+    hilited_off_key_text_color: *white #高亮按键关闭状态文本
+    hilited_text_color: *white #高亮编码
+    key_back_color: *night_key #按键背景
+    key_symbol_color: *white #按键符号
+    key_text_color: *white #按键文本
+    keyboard_back_color: *night_keyboard #键盘背景
+    label_color: *white #标签
+    off_key_back_color: *night_key #按键关闭状态背景
+    off_key_text_color: *white #按键关闭状态文本
+    preview_back_color: *night_bubble #按键气泡背景
+    preview_text_color: *white #按键气泡文本
+    text_color: *white #编码
+    text_back_color: *night_key #编码区背景
+    bkg: *night_key #空格键背景色
+    tkg: *white #空格键文字颜色
+    benter: *night_key #回车键背景色
+    tenter: *white #回车键文字颜色
+    bgn: *night_key #功能键背景色
+    tgn: *white #功能键文字颜色
+    bbs: *night_key #退格键背景色
+    tbs: *white #退格键文字颜色
+    baoe: *night_key #aoeiu背景色
+    taoe: *white #aoeiu文字颜色
+    bh1: *night_key #第一行背景色
+    th1: *white #第一行文字颜色
+    bh2: *night_key #第二行背景色
+    th2: *white #第二行文字颜色
+    bh3: *night_key #第三行背景色
+    th3: *white #第三行文字颜色
+    bh4: *night_key #第四行背景色
+    th4: *white #第四行文字颜色
+    corner: *night_corner #空格键右下角标颜色
 
 
 liquid_keyboard:

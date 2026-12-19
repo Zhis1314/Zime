@@ -167,7 +167,12 @@ class CandidateItemUi(
         val cColor = if (highlighted) hlCommentColor else commentColor
         val cornerRadius = ctx.dp(theme.style.candidateCornerRadius)
 
-        content.background = roundedRippleDrawable(hlBackColor, cornerRadius, Color.TRANSPARENT)
+        content.background =
+            roundedRippleDrawable(
+                hlBackColor,
+                cornerRadius,
+                if (highlighted) hlBackColor else Color.TRANSPARENT,
+            )
         text.text = item.text
         text.setTextColor(tColor)
 

@@ -113,8 +113,20 @@ class ThemeGoldenTest :
                     nightScheme["name"] shouldBe "夜间配色"
                     defaultScheme["dark_scheme"] shouldBe "night"
                     nightScheme["light_scheme"] shouldBe "default"
-                    defaultScheme["corner"] shouldBe "0xffcecfd0"
-                    nightScheme["corner"] shouldBe "0xff5c5c5c"
+                    defaultScheme["author"] shouldBe "AAPL"
+                    nightScheme["author"] shouldBe "AAPL"
+                    defaultScheme["corner"] shouldBe "0xffbebcbd"
+                    nightScheme["corner"] shouldBe "0xffebebeb"
+                    defaultScheme["keyboard_back_color"] shouldBe "0xffdcdee3"
+                    nightScheme["keyboard_back_color"] shouldBe "0xff1a1a1a"
+                    defaultScheme["key_back_color"] shouldBe "0xffffffff"
+                    nightScheme["key_back_color"] shouldBe "0xff000000"
+                    defaultScheme["hilited_key_back_color"] shouldBe "0xffd1d2d2"
+                    nightScheme["hilited_key_back_color"] shouldBe "0xff7c7d7c"
+                    defaultScheme["preview_back_color"] shouldBe "0xffebebeb"
+                    nightScheme["preview_back_color"] shouldBe "0xff4a4b4b"
+                    defaultScheme["hilited_candidate_back_color"] shouldBe "0xffc7c9d0"
+                    nightScheme["hilited_candidate_back_color"] shouldBe "0xff3c3c3e"
                 }
 
                 Then("fallback colors override table is decoded") {
