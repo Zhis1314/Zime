@@ -118,12 +118,16 @@ SPDX-License-Identifier: GPL-3.0-or-later
             android:theme="@style/Theme.DialogTheme"
             android:windowSoftInputMode="stateAlwaysVisible|adjustPan" />
 
+        <activity
+            android:name=".ui.welcome.WelcomeActivity"
+            android:exported="false" />
+
         <!-- Using an activity alias to disable/enable the app icon in the launcher -->
         <activity-alias
             android:name="io.github.zhis.zime.MainLauncherAlias"
             android:exported="true"
             android:label="@string/trime_app_name"
-            android:targetActivity=".ui.main.MainActivity">
+            android:targetActivity=".ui.welcome.WelcomeActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

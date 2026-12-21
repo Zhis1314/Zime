@@ -24,9 +24,9 @@ import androidx.viewpager2.widget.ViewPager2
 import io.github.zhis.zime.R
 import io.github.zhis.zime.core.data.UserDataManager
 import io.github.zhis.zime.databinding.ActivitySetupBinding
-import io.github.zhis.zime.ui.main.MainActivity
 import io.github.zhis.zime.ui.setup.SetupPage.Companion.firstUndonePage
 import io.github.zhis.zime.ui.setup.SetupPage.Companion.isLastPage
+import io.github.zhis.zime.ui.welcome.WelcomeActivity
 import io.github.zhis.zime.util.appContext
 import io.github.zhis.zime.util.createNotificationChannel
 import io.github.zhis.zime.util.startActivity
@@ -72,7 +72,7 @@ class SetupActivity : FragmentActivity() {
     }
 
     private fun completeSetup() {
-        startActivity<MainActivity>()
+        startActivity<WelcomeActivity>()
         finish()
     }
 

@@ -65,6 +65,9 @@
     <string name="system_default">System default</string>
     <string name="key_swipe_travel">Minimum swipe distance</string>
     <string name="trime_app_slogan">Rimes with your keystrokes on Android</string>
+    <string name="welcome_title">Zime</string>
+    <string name="welcome_hint">开箱即用才是最好的\n点击三次标题可进入设置</string>
+    <string name="welcome_author">Zime | therqwq@outlook.com</string>
     <string name="custom_sound_effect_name">Custom key sound effect</string>
     <string name="setup__next">Next</string>
     <string name="done">Done</string>

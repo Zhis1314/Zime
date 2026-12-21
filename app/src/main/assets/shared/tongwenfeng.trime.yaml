@@ -608,6 +608,8 @@ preset_keyboards:
     name: 各种符号
     width: 12
     height: *jpgd5
+    keyboard_height: 204
+    keyboard_height_land: 162
     ascii_mode: 0
     keys:
       - {label: '🙂', click: Keyboard_bqrw1, height: 26, width: 10, key_back_color: bgn, key_text_color: tgn}
@@ -2838,6 +2840,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {click: '，', height: 26}
     - {click: '。'}
@@ -2902,6 +2906,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {click: '‰', height: 26}
     - {click: '‱'}
@@ -2966,6 +2972,8 @@ preset_keyboards:
     ascii_mode: 1
     width: 20
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {click: ',', height: 26}
     - {click: '.'}
