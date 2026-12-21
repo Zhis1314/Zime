@@ -24,6 +24,7 @@ import io.github.zhis.zime.ime.popup.PopupAction
 import io.github.zhis.zime.ime.popup.PopupDelegate
 import io.github.zhis.zime.util.sp
 import splitties.dimensions.dp
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 @SuppressLint("ClickableViewAccessibility", "ViewConstructor")
@@ -47,6 +48,8 @@ class KeyView(
     private val holdKeyboardId = key.longClick?.takeIf { it.isHoldKeyboard }?.select ?: ""
     private var holdKeyboardActive = false
     private val holdLocation = IntArray(2)
+
+    private var touchpadActive = false
 
     private var keyPressed = false
     override fun isPressed(): Boolean = keyPressed
@@ -95,13 +98,19 @@ class KeyView(
 
         onPress = {
             if (keyboard.firstPressedKeyIndex == -1) keyboard.firstPressedKeyIndex = id
+            touchpadActive = false
             setPressedState(true)
             key.getCode(KeyBehavior.CLICK).let { keyboardActionListener.onPress(it) }
             showPopupPreview()
         }
 
         onRelease = { behavior, isFromLongPress ->
-            if (holdKeyboardActive) {
+            if (touchpadActive) {
+                touchpadActive = false
+                invalidate()
+                setPressedState(false)
+                dismissPopupPreview()
+            } else if (holdKeyboardActive) {
                 holdKeyboardActive = false
                 keyboardView.finishTemporaryKeyboard(commit = true)
                 setPressedState(false)
@@ -145,16 +154,20 @@ class KeyView(
             showPopupPreview(direction)
         }
 
-        onSlide = { delta, _, _ ->
-            if (isSlideCursor) {
-                when {
-                    delta > 0 -> keyboardActionListener.onAction(theme.resolveAction("Right"))
-                    delta < 0 -> keyboardActionListener.onAction(theme.resolveAction("Left"))
+        onSlide = { deltaX, deltaY, _, _ ->
+            if (isSlideCursor && touchpadActive) {
+                if (deltaX != 0) {
+                    val action = theme.resolveAction(if (deltaX > 0) "Right" else "Left")
+                    repeat(abs(deltaX)) { keyboardActionListener.onAction(action) }
+                }
+                if (deltaY != 0) {
+                    val action = theme.resolveAction(if (deltaY > 0) "Down" else "Up")
+                    repeat(abs(deltaY)) { keyboardActionListener.onAction(action) }
                 }
             } else if (isSlideDelete) {
                 val ic = service.currentInputConnection
                 when {
-                    delta < 0 -> {
+                    deltaX < 0 -> {
                         val beforeText = ic.getTextBeforeCursor(1, 0) ?: ""
                         if (beforeText.isNotEmpty()) {
                             deletedTextBuffer.addFirst(beforeText.toString())
@@ -162,7 +175,7 @@ class KeyView(
                         }
                     }
 
-                    delta > 0 -> {
+                    deltaX > 0 -> {
                         if (deletedTextBuffer.isNotEmpty()) {
                             ic.commitText(deletedTextBuffer.removeFirst(), 1)
                         }
@@ -172,7 +185,11 @@ class KeyView(
         }
 
         onLongClick = {
-            if (holdKeyboardId.isNotEmpty()) {
+            if (isSlideCursor) {
+                dismissPopupPreview()
+                touchpadActive = true
+                invalidate()
+            } else if (holdKeyboardId.isNotEmpty()) {
                 dismissPopupPreview()
                 holdKeyboardActive = keyboardView.beginTemporaryKeyboard(holdKeyboardId)
             } else if (key.popup.isNotEmpty()) {
@@ -199,6 +216,10 @@ class KeyView(
         }
 
         onCancel = {
+            if (touchpadActive) {
+                touchpadActive = false
+                invalidate()
+            }
             if (holdKeyboardActive) {
                 holdKeyboardActive = false
                 keyboardView.cancelTemporaryKeyboard()
@@ -344,6 +365,7 @@ class KeyView(
         super.onDraw(canvas)
 
         drawBackground(canvas, key)
+        if (touchpadActive) return
 
         val label = key.getLabel().let {
             if (it == "enter_labels") keyboardView.labelEnter else it

@@ -26,6 +26,10 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
     private var startX = 0f
     private var startY = 0f
     private var lastX = 0f
+    private var lastTouchX = 0f
+    private var lastTouchY = 0f
+    private var trackpadLastX = 0f
+    private var trackpadLastY = 0f
     private var startTime = 0L
 
     private var isLongPressed = false
@@ -53,7 +57,7 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
     var onSwipeUp: (() -> Unit)? = null
     var onSwipeDown: (() -> Unit)? = null
 
-    var onSlide: ((delta: Int, x: Float, y: Float) -> Unit)? = null
+    var onSlide: ((deltaX: Int, deltaY: Int, x: Float, y: Float) -> Unit)? = null
 
     var onPress: (() -> Unit)? = null
     var onRelease: ((behavior: KeyBehavior, longPress: Boolean) -> Unit)? = null
@@ -91,6 +95,8 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
                 startX = x
                 startY = y
                 lastX = startX
+                lastTouchX = x
+                lastTouchY = y
                 startTime = SystemClock.elapsedRealtime()
 
                 isLongPressed = false
@@ -103,7 +109,7 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
                 if (vibrateOnKeyPress) InputFeedbackManager.keyPressVibrate(this)
                 onPress?.invoke()
 
-                if (hasLongPress || isRepeatable || hasPopup) {
+                if (hasLongPress || isRepeatable || hasPopup || isSlideCursor) {
                     startLongPressJob(currentTouchId)
                 }
 
@@ -113,13 +119,15 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
             MotionEvent.ACTION_MOVE -> {
                 if (!isEnabled) return false
                 drawableHotspotChanged(x, y)
+                lastTouchX = x
+                lastTouchY = y
 
                 val dx = x - startX
                 val dy = y - startY
 
                 onMove?.invoke(x, y, isLongPressed)
 
-                if ((isSlideCursor || isSlideDelete) && onSlide != null && !isLongPressed && swipeTravel > 0) {
+                if (isSlideDelete && onSlide != null && !isLongPressed && swipeTravel > 0) {
                     if (!slideActivated) {
                         if (abs(dx) >= swipeTravel) {
                             slideActivated = true
@@ -130,9 +138,19 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
                     if (slideActivated) {
                         val step = getNStep(lastX, x, slideStepSize.toFloat())
                         if (step != 0) {
-                            onSlide?.invoke(step, x, y)
+                            onSlide?.invoke(step, 0, x, y)
                             lastX = x
                         }
+                    }
+                }
+
+                if (isSlideCursor && isLongPressed && onSlide != null && slideStepSize > 0) {
+                    val stepX = getNStep(trackpadLastX, x, slideStepSize.toFloat())
+                    val stepY = getNStep(trackpadLastY, y, slideStepSize.toFloat())
+                    if (stepX != 0 || stepY != 0) {
+                        trackpadLastX += stepX * slideStepSize
+                        trackpadLastY += stepY * slideStepSize
+                        onSlide?.invoke(stepX, stepY, x, y)
                     }
                 }
 
@@ -158,7 +176,7 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
                 cancelJobs()
 
                 if (slideActivated) {
-                    onSlide?.invoke(0, x, y)
+                    onSlide?.invoke(0, 0, x, y)
                     onCancel?.invoke()
                     return true
                 }
@@ -227,6 +245,8 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
             if (touchId != currentTouchId) return@launch
             if (swipeTriggered || slideActivated) return@launch
             isLongPressed = true
+            trackpadLastX = lastTouchX
+            trackpadLastY = lastTouchY
 
             if (vibrateOnKeyPress) InputFeedbackManager.keyPressVibrate(this@GestureFrame, true)
 

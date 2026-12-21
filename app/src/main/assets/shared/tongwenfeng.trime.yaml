@@ -515,7 +515,7 @@ preset_keyboards:
 
       - {click: Keyboard_number, long_click: Keyboard_number_hold, height: 44, width: 12.5, key_back_color: bgn, key_text_color: tgn}
       - {click: Ascii_switch, label_symbol: " ", long_click: Keyboard_bqrw, width: 12.5, key_back_color: bgn, key_text_color: tgn}
-      - {click: space, hint: zh, hint_ascii: en, key_symbol_color: corner, key_hint_offset_x: -4, symbol_text_size: '15', swipe_left: "Left", swipe_right: "Right", width: 50, key_back_color: bkg, key_text_color: tkg}
+      - {click: space, hint: zh, hint_ascii: en, key_symbol_color: corner, key_hint_offset_x: -4, symbol_text_size: '15', width: 50, key_back_color: bkg, key_text_color: tkg}
       - {click: Return, composing: Return1, width: 25, key_back_color: benter, key_text_color: tenter}
 
   letter:
@@ -565,7 +565,7 @@ preset_keyboards:
 
       - {click: Keyboard_default, height: 44, width: 12.5, key_back_color: bgn, key_text_color: tgn}
       - {click: Ascii_switch, label_symbol: " ", long_click: Keyboard_bqrw, width: 12.5, key_back_color: bgn, key_text_color: tgn}
-      - {click: space, hint: zh, hint_ascii: en, key_symbol_color: corner, key_hint_offset_x: -4, symbol_text_size: '15', swipe_left: "Left", swipe_right: "Right", width: 50, key_back_color: bkg, key_text_color: tkg}
+      - {click: space, hint: zh, hint_ascii: en, key_symbol_color: corner, key_hint_offset_x: -4, symbol_text_size: '15', width: 50, key_back_color: bkg, key_text_color: tkg}
       - {click: Return, composing: Return1, width: 25, key_back_color: benter, key_text_color: tenter}
       
   editor:
