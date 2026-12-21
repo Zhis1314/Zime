@@ -26,6 +26,7 @@ class KeyboardView(
     val service: TrimeInputMethodService,
     private val keyboardActionListener: KeyboardActionListener,
     private val enterKeyDisplay: EnterKeyDisplayDelegate,
+    private val keyboardPage: KeyboardPage,
 ) : FrameLayout(context) {
 
     private val keys get() = keyboard.keys
@@ -99,6 +100,15 @@ class KeyboardView(
     fun invalidateKeyByIndex(index: Int) {
         getChildAt(index)?.invalidate()
     }
+
+    fun beginTemporaryKeyboard(target: String): Boolean = keyboardPage.beginTemporaryKeyboard(target)
+
+    fun updateTemporaryKeyboardSelection(windowX: Float, windowY: Float) =
+        keyboardPage.updateTemporaryKeyboardSelection(windowX, windowY)
+
+    fun finishTemporaryKeyboard(commit: Boolean) = keyboardPage.finishTemporaryKeyboard(commit)
+
+    fun cancelTemporaryKeyboard() = keyboardPage.cancelTemporaryKeyboard()
 
     val isCapsOn: Boolean
         get() = keyboard.mShiftKey?.isOn == true

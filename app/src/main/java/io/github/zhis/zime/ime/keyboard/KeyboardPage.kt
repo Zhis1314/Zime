@@ -7,7 +7,9 @@ package io.github.zhis.zime.ime.keyboard
 import android.graphics.Point
 import android.os.Build
 import android.text.InputType
+import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowInsets
 import android.view.inputmethod.EditorInfo
 import android.widget.FrameLayout
@@ -141,6 +143,15 @@ class KeyboardPage(di: DI) :
     private val activeKeyboard: Keyboard? get() = cachedKeyboards[currentKeyboardId]?.first
     private val currentKeyboardView: KeyboardView? get() = cachedKeyboards[currentKeyboardId]?.second
 
+    private class TemporaryKeyboardSession(
+        val keyboard: Keyboard,
+        val view: KeyboardView,
+        val hiddenView: KeyboardView?,
+        var selectedIndex: Int = -1,
+    )
+
+    private var temporaryKeyboard: TemporaryKeyboardSession? = null
+
     private val keyboardActionListener = commonKeyboardActionListener.listener
 
     private var lastIsPortrait: Boolean? = null
@@ -177,6 +188,7 @@ class KeyboardPage(di: DI) :
     }
 
     private fun detachCurrentView() {
+        cancelTemporaryKeyboard()
         currentKeyboardView?.also {
             it.onDetach()
             keyboardView.removeView(it)
@@ -242,6 +254,33 @@ class KeyboardPage(di: DI) :
         return config
     }
 
+    private fun obtainKeyboardEntry(target: String): Pair<Keyboard, KeyboardView> {
+        cachedKeyboards[target]?.let { return it }
+        val config = selectKeyboardConfig(target)
+        val keyboard = Keyboard(
+            context,
+            theme,
+            computeAllowedWidth(),
+            config,
+            floating = isFloating,
+            floatingScalePercent = floatingScalePercent,
+            keyboardId = target,
+        )
+        val view = KeyboardView(
+            context,
+            theme,
+            keyboard,
+            popup,
+            service,
+            keyboardActionListener,
+            enterKeyDisplay,
+            this,
+        )
+        keyboard.lastAsciiMode = lastAsciiModes[target] ?: keyboard.asciiMode
+        cacheKeyboard(target, keyboard to view)
+        return keyboard to view
+    }
+
     private fun attachKeyboard(
         target: String,
         baseId: String = target,
@@ -251,27 +290,7 @@ class KeyboardPage(di: DI) :
         currentKeyboardBaseId = baseId
         lastKeyboardId = baseId
 
-        val config = selectKeyboardConfig(target)
-        val cached = cachedKeyboards[target]
-        val keyboard =
-            cached?.first
-                ?: Keyboard(
-                    context,
-                    theme,
-                    computeAllowedWidth(),
-                    config,
-                    floating = isFloating,
-                    floatingScalePercent = floatingScalePercent,
-                    keyboardId = target,
-                )
-        val view =
-            cached?.second
-                ?: KeyboardView(context, theme, keyboard, popup, service, keyboardActionListener, enterKeyDisplay)
-
-        if (cached == null) {
-            keyboard.lastAsciiMode = lastAsciiModes[target] ?: keyboard.asciiMode
-            cacheKeyboard(target, keyboard to view)
-        }
+        val (keyboard, view) = obtainKeyboardEntry(target)
 
         keyboard.also {
             runBlocking { _currentKeyboardHeight.emit(it.keyboardHeight) }
@@ -405,6 +424,86 @@ class KeyboardPage(di: DI) :
         clearKeyboardCache()
         cachedKeyboards[currentKeyboardId] = current
     }
+
+    /** 长按临时显示另一个键盘，不改变当前键盘状态。 */
+    fun beginTemporaryKeyboard(targetKeyboard: String): Boolean {
+        cancelTemporaryKeyboard()
+        if (currentKeyboardId.isEmpty()) return false
+        val baseId = resolveBaseKeyboard(targetKeyboard)
+        val target = resolveKeyboardId(baseId)
+        if (target == currentKeyboardId || !presetKeyboardIds.contains(target)) return false
+        val (keyboard, view) = obtainKeyboardEntry(target)
+        (view.parent as? ViewGroup)?.removeView(view)
+        val hiddenView = currentKeyboardView
+        temporaryKeyboard = TemporaryKeyboardSession(keyboard, view, hiddenView)
+        hiddenView?.alpha = 0f
+        keyboardView.apply { add(view, lParams(matchParent, matchParent)) }
+        return true
+    }
+
+    fun updateTemporaryKeyboardSelection(windowX: Float, windowY: Float) {
+        val session = temporaryKeyboard ?: return
+        if (session.view.width <= 0 || session.view.height <= 0) return
+        val location = IntArray(2)
+        session.view.getLocationInWindow(location)
+        val x = (windowX - location[0]).toInt()
+        val y = (windowY - location[1]).toInt()
+        val index = session.keyboard.keys.indexOfFirst { it.isInside(x, y) }
+        if (index == session.selectedIndex) return
+        setTemporaryKeyPressed(session, session.selectedIndex, false)
+        session.selectedIndex = index
+        setTemporaryKeyPressed(session, index, true)
+    }
+
+    fun finishTemporaryKeyboard(commit: Boolean) {
+        val session = temporaryKeyboard ?: return
+        val selected = session.selectedIndex
+        val action =
+            if (commit && selected >= 0) {
+                session.keyboard.keys.getOrNull(selected)?.getAction(KeyBehavior.CLICK)
+            } else {
+                null
+            }
+        val keyView =
+            if (action != null && isTemporaryInputAction(action)) {
+                session.view.getChildAt(selected) as? KeyView
+            } else {
+                null
+            }
+        hideTemporaryKeyboard(session)
+        if (keyView != null) {
+            if (session.keyboard.asciiModeLink != null) {
+                service.postRimeJob { commitComposition() }
+            }
+            keyView.performClickAction()
+        }
+    }
+
+    fun cancelTemporaryKeyboard() {
+        temporaryKeyboard?.let { hideTemporaryKeyboard(it) }
+    }
+
+    private fun hideTemporaryKeyboard(session: TemporaryKeyboardSession) {
+        if (temporaryKeyboard === session) temporaryKeyboard = null
+        setTemporaryKeyPressed(session, session.selectedIndex, false)
+        session.selectedIndex = -1
+        (session.view.parent as? ViewGroup)?.removeView(session.view)
+        session.hiddenView?.alpha = 1f
+    }
+
+    private fun setTemporaryKeyPressed(session: TemporaryKeyboardSession, index: Int, pressed: Boolean) {
+        if (index < 0) return
+        (session.view.getChildAt(index) as? KeyView)?.setPressedState(pressed)
+    }
+
+    private fun isTemporaryInputAction(action: KeyAction): Boolean =
+        action.select.isEmpty() &&
+            action.toggle.isEmpty() &&
+            action.command.isEmpty() &&
+            !action.isModifierKey &&
+            action.code != KeyEvent.KEYCODE_EISU &&
+            action.code != KeyEvent.KEYCODE_SWITCH_CHARSET &&
+            action.code != KeyEvent.KEYCODE_FUNCTION
 
     fun switchKeyboard(to: String) {
         val baseId = resolveBaseKeyboard(to)
@@ -579,6 +678,7 @@ class KeyboardPage(di: DI) :
     }
 
     override fun onHidden() {
+        cancelTemporaryKeyboard()
         currentKeyboardView?.onDetach()
     }
 }

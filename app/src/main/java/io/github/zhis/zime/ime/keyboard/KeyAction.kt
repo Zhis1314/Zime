@@ -46,6 +46,12 @@ class KeyAction(
         private set
     var isSlideDelete = false
         private set
+    var isHold = false
+        private set
+
+    /** 长按期间临时切换到 [select] 指定的键盘，滑动选择按键后输入一次并返回。 */
+    val isHoldKeyboard: Boolean
+        get() = isHold && select.isNotEmpty()
 
     val isModifierKey: Boolean
         // Trime把function键消费掉了，因此键盘只处理function键以外的修饰键
@@ -192,6 +198,7 @@ class KeyAction(
                     isFunctional = preset.functional
                     isSlideCursor = preset.slideCursor
                     isSlideDelete = preset.slideDelete
+                    isHold = preset.hold
                     states = preset.states
 
                     label = preset.label

@@ -44,6 +44,10 @@ class KeyView(
 
     private val deletedTextBuffer = ArrayDeque<String>()
 
+    private val holdKeyboardId = key.longClick?.takeIf { it.isHoldKeyboard }?.select ?: ""
+    private var holdKeyboardActive = false
+    private val holdLocation = IntArray(2)
+
     private var keyPressed = false
     override fun isPressed(): Boolean = keyPressed
 
@@ -97,7 +101,12 @@ class KeyView(
         }
 
         onRelease = { behavior, isFromLongPress ->
-            if (isFromLongPress) {
+            if (holdKeyboardActive) {
+                holdKeyboardActive = false
+                keyboardView.finishTemporaryKeyboard(commit = true)
+                setPressedState(false)
+                dismissPopupPreview()
+            } else if (isFromLongPress) {
                 if (hasPopup) {
                     val triggerAction = PopupAction.TriggerAction(id)
                     popup.listener.onPopupAction(triggerAction)
@@ -163,7 +172,10 @@ class KeyView(
         }
 
         onLongClick = {
-            if (key.popup.isNotEmpty()) {
+            if (holdKeyboardId.isNotEmpty()) {
+                dismissPopupPreview()
+                holdKeyboardActive = keyboardView.beginTemporaryKeyboard(holdKeyboardId)
+            } else if (key.popup.isNotEmpty()) {
                 dismissPopupPreview()
                 showPopupKeyboard()
             } else if (hasLongPress) {
@@ -176,16 +188,29 @@ class KeyView(
         }
 
         onMove = { x, y, isLongPress ->
-            if (isLongPress && hasPopup) {
+            if (holdKeyboardActive) {
+                if (isLongPress) {
+                    getLocationInWindow(holdLocation)
+                    keyboardView.updateTemporaryKeyboardSelection(holdLocation[0] + x, holdLocation[1] + y)
+                }
+            } else if (isLongPress && hasPopup) {
                 popup.listener.onPopupAction(PopupAction.ChangeFocusAction(id, x, y))
             }
         }
 
         onCancel = {
+            if (holdKeyboardActive) {
+                holdKeyboardActive = false
+                keyboardView.cancelTemporaryKeyboard()
+            }
             deletedTextBuffer.clear()
             setPressedState(false)
             dismissPopupPreview()
         }
+    }
+
+    fun performClickAction() {
+        key.getAction(KeyBehavior.CLICK)?.let { processKeyAction(it, KeyBehavior.CLICK) }
     }
 
     fun setPressedState(pressed: Boolean) {

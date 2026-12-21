@@ -316,7 +316,7 @@ class Key(
     }
 
     val symbolLabel: String
-        get() = labelSymbol.ifEmpty { longClick?.getLabel(parent) ?: "" }
+        get() = labelSymbol.ifEmpty { longClick?.takeIf { !it.isHoldKeyboard }?.getLabel(parent) ?: "" }
 
     private val appearanceType: Int
         get() {
