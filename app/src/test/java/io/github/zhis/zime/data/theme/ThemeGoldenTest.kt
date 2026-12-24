@@ -105,6 +105,19 @@ class ThemeGoldenTest :
                     theme.presetKeys.getValue("Keyboard_bqrw").label shouldBe "符号"
                 }
 
+                Then("the symbol keyboards use four rows aligned with the 26-key keyboard") {
+                    listOf("bqfh1", "bqfh2", "bqfh3", "symbols").forEach { id ->
+                        val keyboard = theme.presetKeyboards.getValue(id)
+                        keyboard.width shouldBe 10f
+                        keyboard.horizontalGap shouldBe 6
+                        keyboard.verticalGap shouldBe 12
+                        keyboard.keyboardHeight shouldBe 204
+                        keyboard.keyboardHeightLand shouldBe 162
+                        keyboard.keys.size shouldBe 36
+                    }
+                    theme.presetKeyboards.getValue("bqfh1").keys.first().click shouldBe KeyActionToken.Plain("，")
+                }
+
                 Then("the two color schemes are the day/night pair") {
                     theme.presetColorSchemes.size shouldBe 2
                     val defaultScheme = theme.presetColorSchemes.getValue("default")
@@ -113,8 +126,8 @@ class ThemeGoldenTest :
                     nightScheme["name"] shouldBe "夜间配色"
                     defaultScheme["dark_scheme"] shouldBe "night"
                     nightScheme["light_scheme"] shouldBe "default"
-                    defaultScheme["author"] shouldBe "AAPL"
-                    nightScheme["author"] shouldBe "AAPL"
+                    defaultScheme["author"] shouldBe "Zhis"
+                    nightScheme["author"] shouldBe "Zhis"
                     defaultScheme["corner"] shouldBe "0xffbebebe"
                     nightScheme["corner"] shouldBe "0xffebebeb"
                     defaultScheme["keyboard_back_color"] shouldBe "0xffe1e1e1"

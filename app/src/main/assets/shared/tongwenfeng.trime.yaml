@@ -602,61 +602,55 @@ preset_keyboards:
       - {label: '颜文', click: Keyboard_bqsy4, width: 16.5, key_text_size: "14", key_back_color: bgn, key_text_color: tgn}
       - {click: Keyboard_last, width: 17, key_text_size: "14", key_back_color: benter, key_text_color: tenter}
 
-#符号键盘之二
+#符号键盘分类
   symbols:
     author: "暖暖"
-    name: 各种符号
-    width: 12
-    height: *jpgd5
+    name: 更多
+    width: 10
+    horizontal_gap: 6
+    vertical_gap: 12
     keyboard_height: 204
     keyboard_height_land: 162
     ascii_mode: 0
     keys:
-      - {label: '🙂', click: Keyboard_bqrw1, height: 26, width: 10, key_back_color: bgn, key_text_color: tgn}
-      - {label: '🌼', click: Keyboard_bqhc1, width: 10, key_back_color: bgn, key_text_color: tgn}
-      - {label: '🎂', click: Keyboard_bqpt1, width: 10, key_back_color: bgn, key_text_color: tgn}
-      - {label: '🚖', click: Keyboard_bqlx1, width: 10, key_back_color: bgn, key_text_color: tgn}
-      - {label: '🎉', click: Keyboard_bqhd1, width: 10, key_back_color: bgn, key_text_color: tgn}
-      - {label: '🔌', click: Keyboard_bqkj1, width: 10, key_back_color: bgn, key_text_color: tgn}
-      - {label: '🔶', click: Keyboard_bqqt1, width: 10, key_back_color: bgn, key_text_color: tgn}
-      - {label: '🇨🇳', click: Keyboard_bqqz1, width: 10, key_back_color: bgn, key_text_color: tgn}
-      - {label: '#!?', click: Keyboard_bqfh1, width: 10, key_back_color: bgn, key_text_color: tgn}
-      - {label: '更多', click: Keyboard_symbols, width: 10, key_text_size: "14", key_back_color: benter, key_text_color: tenter}
-
-      - {click: 符号, long_click: 一, key_text_size: "16"}
-      - {click: 电脑, long_click: 二, key_text_size: "16"}
-      - {click: 天气, long_click: 三, key_text_size: "16"}
-      - {click: 音乐, long_click: 四, key_text_size: "16"}
-      - {click: 单位, long_click: 五, key_text_size: "16"}
-      - {click: 数学, long_click: 分数, key_text_size: "18", symbol_text_size: '8'}
-      - {click: 八卦, long_click: 易经, key_text_size: "18", symbol_text_size: '8'}
-      - {click: space1, width: 16, key_back_color: bgn, key_text_color: tgn}
-
-      - {click: 星号, long_click: 六, key_text_size: "16"}
-      - {click: 方块, long_click: 七, key_text_size: "16"}
-      - {click: 几何, long_click: 八, key_text_size: "16"}
-      - {click: 箭头, long_click: 九, key_text_size: "16"}
-      - {click: 货币, long_click: 十, key_text_size: "16"}
-      - {click: 下标, long_click: 上标, key_text_size: "16", symbol_text_size: '8'}
-      - {click: 天体, long_click: 星座, key_text_size: "16", symbol_text_size: '8'}
-      - {label: '123', click: Keyboard_number, long_click: Schema_switchen, composing: Page_Up, width: 16, key_back_color: bgn, key_text_color: tgn}
-      
-      - {click: 标点, long_click: 零, key_text_size: "16"}
-      - {click: 拼音, long_click: 竖标点, key_text_size: "16", symbol_text_size: '8'}
-      - {click: 注音, long_click: 偏旁, key_text_size: "16", symbol_text_size: '8'}
-      - {click: 韩文, long_click: 表情, key_text_size: "16", symbol_text_size: '8'}
-      - {click: 假名, long_click: 片假名, key_text_size: "16", symbol_text_size: '8'}
-      - {click: 麻将, long_click: 骰子, key_text_size: "16", symbol_text_size: '8'}
-      - {click: 象棋, long_click: 扑克, key_text_size: "16", symbol_text_size: '8'}
-      - {click: BackSpace, composing: Escape, width: 16, key_back_color: bbs, key_text_color: tbs}
-
-      - {click: Keyboard_default, composing: Page_Down, width: 16, key_back_color: bgn, key_text_color: tgn}
-      - {click: '备用', composing: Left, width: 16, key_back_color: bgn, key_text_color: tgn}
-      - {click: 希腊, long_click: 希腊大写, key_text_size: "16", symbol_text_size: '8'}
-      - {click: 罗马, long_click: 罗马大写, key_text_size: "16", symbol_text_size: '8'}
-      - {click: 俄语, long_click: 俄语大写, key_text_size: "16", symbol_text_size: '8'}
-      - {click: '备用', composing: Right, width: 16, key_back_color: bgn, key_text_color: tgn}
-      - {click: Return, long_click: Menu, width: 16, key_back_color: benter, key_text_color: tenter}
+      # 面板切换与符号分类
+      - {click: Keyboard_bqsy3, key_text_size: "14"}
+      - {click: Keyboard_bqsy4, key_text_size: "14"}
+      - {click: 符号, key_text_size: "14"}
+      - {click: 标点, key_text_size: "14"}
+      - {click: 数学, key_text_size: "14"}
+      - {click: 分数, key_text_size: "14"}
+      - {click: 单位, key_text_size: "14"}
+      - {click: 货币, key_text_size: "14"}
+      - {click: 上标, key_text_size: "14"}
+      - {click: 下标, key_text_size: "14"}
+      - {click: 箭头, key_text_size: "14"}
+      - {click: 星号, key_text_size: "14"}
+      - {click: 方块, key_text_size: "14"}
+      - {click: 几何, key_text_size: "14"}
+      - {click: 天体, key_text_size: "14"}
+      - {click: 星座, key_text_size: "14"}
+      - {click: 音乐, key_text_size: "14"}
+      - {click: 天气, key_text_size: "14"}
+      - {click: 电脑, key_text_size: "14"}
+      - {click: 希腊, key_text_size: "14"}
+      - {click: 俄语, key_text_size: "14"}
+      - {click: 罗马, key_text_size: "14"}
+      - {click: 拼音, key_text_size: "14"}
+      - {click: 注音, key_text_size: "14"}
+      - {click: 韩文, key_text_size: "14"}
+      - {click: 假名, key_text_size: "14"}
+      - {click: 麻将, key_text_size: "14"}
+      - {click: 象棋, key_text_size: "14"}
+      - {click: 扑克, key_text_size: "14"}
+      - {click: 骰子, key_text_size: "14"}
+      # 底部功能栏
+      - {click: Keyboard_default, width: 12.5, key_back_color: bgn, key_text_color: tgn}
+      - {click: Keyboard_bqsy1, width: 12.5, key_back_color: bgn, key_text_color: tgn}
+      - {click: space1, width: 37.5, key_back_color: bkg, key_text_color: tkg}
+      - {click: Keyboard_bqsy2, width: 12.5, key_back_color: bgn, key_text_color: tgn}
+      - {click: BackSpace2, width: 12.5, key_back_color: bbs, key_text_color: tbs}
+      - {click: Return2, width: 12.5, key_back_color: benter, key_text_color: tenter}
 
   bqrw1:
     author: "风花絮"
@@ -2836,184 +2830,155 @@ preset_keyboards:
 
   bqfh1:
     author: "风花絮"
-    name: 表情键1
+    name: 符号
     ascii_mode: 0
     width: 10
-    height: *jpgd1
+    horizontal_gap: 6
+    vertical_gap: 12
     keyboard_height: 204
     keyboard_height_land: 162
     keys:
-    - {click: '，', height: 26}
+    # 常用标点
+    - {click: '，'}
     - {click: '。'}
     - {click: '？'}
     - {click: '！'}
     - {click: '：'}
-    - {click: '、'}
-    - {click: '……'}
     - {click: '；'}
-    - {label: '更多', click: Keyboard_symbols, key_text_size: "14", key_back_color: bgn, key_text_color: tgn}
-    - {label: '下页', click: Keyboard_bqfh2, key_text_size: "14"}
-    - {click: '+'}
-    - {click: '-'}
-    - {click: '='}
-    - {click: '·'}
-    - {click: '｀'}
+    - {click: '、'}
+    - {click: '……', key_text_size: "14"}
+    - {click: '“”{Left}', key_text_size: "14"}
+    - {click: "‘’{Left}", key_text_size: "14"}
+    # 括号
+    - {click: '（）{Left}', key_text_size: "14"}
+    - {click: '【】{Left}', key_text_size: "14"}
+    - {click: '《》{Left}', key_text_size: "14"}
+    - {click: '〈〉{Left}', key_text_size: "14"}
+    - {click: '「」{Left}', key_text_size: "14"}
+    - {click: '『』{Left}', key_text_size: "14"}
+    - {click: '〔〕{Left}', key_text_size: "14"}
+    - {click: '［］{Left}', key_text_size: "14"}
+    - {click: '｛｝{Left}', key_text_size: "14"}
+    - {click: '～'}
+    # 常用符号
+    - {click: '@'}
     - {click: '#'}
     - {click: '￥'}
     - {click: '%'}
-    - {click: 'ˉ'}
-    - {click: '——'}
-
-    - {click: '“”{Left}'}
-    - {click: "‘’{Left}"}
-    - {click: 'ˆˇ{Left}'}
-    - {click: '（）{Left}'}
-    - {click: '〈〉{Left}'}
-    - {click: '‹›{Left}'}
-    - {click: '｛｝{Left}'}
-    - {click: '『』{Left}'}
-    - {click: '〖〗{Left}'}
-    - {click: '［］{Left}'}
-    - {click: '《》{Left}'}
-    - {click: '〔〕{Left}'}
-    - {click: '{}{Left}'}
-    - {click: '「」{Left}'}
-    - {click: '【】{Left}'}
-    - {click: '～'}
-    - {click: '@'}
-    - {click: '*'}
     - {click: '&'}
-    - {click: '﹏'}
-    - {click: '﹋'}
-    - {click: '﹌'}
-    - {click: '︴'}
-    - {click: '々'}
-    - {click: '﹤'}
-    - {click: '｜'}
-    - {click: '‖'}
-    - {click: '‐'}
-    - {click: '￣'}
-    - {click: '¯'}
-    - {click: Keyboard_default, width: 17, key_text_size: "14", key_back_color: benter, key_text_color: tenter}
-    - {label: '中文', click: Keyboard_bqsy1, width: 16.5, key_text_size: "14", key_back_color: benter, key_text_color: tenter}
-    - {label: '英文', click: Keyboard_bqsy2, width: 16.5, key_text_size: "14", key_back_color: bgn, key_text_color: tgn}
-    - {label: '表情', click: Keyboard_bqsy3, width: 16.5, key_text_size: "14", key_back_color: bgn, key_text_color: tgn}
-    - {label: '颜文', click: Keyboard_bqsy4, width: 16.5, key_text_size: "14", key_back_color: bgn, key_text_color: tgn}
-    - {click: BackSpace, width: 17, key_text_size: "14", key_back_color: benter, key_text_color: tenter}
+    - {click: '*'}
+    - {click: '+'}
+    - {click: '-'}
+    - {click: '='}
+    - {click: '/'}
+    # 底部功能栏
+    - {click: Keyboard_default, width: 12.5, key_back_color: bgn, key_text_color: tgn}
+    - {click: Keyboard_symbols, width: 12.5, key_back_color: bgn, key_text_color: tgn}
+    - {click: space1, width: 37.5, key_back_color: bkg, key_text_color: tkg}
+    - {label: '下页', click: Keyboard_bqfh2, width: 12.5, key_back_color: bgn, key_text_color: tgn}
+    - {click: BackSpace2, width: 12.5, key_back_color: bbs, key_text_color: tbs}
+    - {click: Return2, width: 12.5, key_back_color: benter, key_text_color: tenter}
   bqfh2:
     author: "风花絮"
-    name: 表情键2
+    name: 更多符号
     ascii_mode: 0
     width: 10
-    height: *jpgd1
+    horizontal_gap: 6
+    vertical_gap: 12
     keyboard_height: 204
     keyboard_height_land: 162
     keys:
-    - {click: '‰', height: 26}
-    - {click: '‱'}
-    - {click: '℉'}
+    # 货币与单位
+    - {click: '$'}
     - {click: '€'}
     - {click: '£'}
-    - {click: '¢'}
-    - {click: '¤'}
+    - {click: '¥'}
     - {click: '₩'}
-    - {label: '更多', click: Keyboard_symbols, key_text_size: "14", key_back_color: bgn, key_text_color: tgn}
-    - {label: '上页', click: Keyboard_bqfh1, key_text_size: "14"}
-    - {click: '―'}
-    - {click: '﹨'}
-    - {click: '˜'}
-    - {click: '﹍'}
-    - {click: '﹎'}
-    - {click: '〜'}
-    - {click: '〰'}
-    - {click: '°'}
+    - {click: '¢'}
+    - {click: '‰'}
     - {click: '℃'}
-    - {click: '〝〞'}
-    - {click: '﹙﹚{Left}', key_text_size: "14"}
-    - {click: '﹛﹜{Left}', key_text_size: "14"}
-    - {click: '﹤﹥{Left}', key_text_size: "14"}
-    - {click: '〘〙{Left}', key_text_size: "14"}
-    - {click: '︵︶{Left}', key_text_size: "14"}
-    - {click: '︷︸{Left}', key_text_size: "14"}
-    - {click: '︿﹀{Left}', key_text_size: "14"}
-    - {click: '︽︾{Left}', key_text_size: "14"}
-    - {click: '︹︺{Left}', key_text_size: "14"}
-    - {click: '︻︼{Left}', key_text_size: "14"}
-    - {click: '﹃﹄{Left}', key_text_size: "14"}
-    - {click: '〟'}
-    - {click: '〃'}
-    - {click: '﹐'}
-    - {click: '﹒'}
-    - {click: '﹑'}
-    - {click: '﹖'}
-    - {click: '﹗'}
-    - {click: '﹘'}
-    - {click: '﹔'}
-    - {click: '﹕'}
-    - {click: '﹪'}
-    - {click: '﹢'}
-    - {click: '﹣'}
-    - {click: '﹦'}
-    - {click: '﹫'}
-    - {click: '﹠'}
-    - {click: '﹩'}
-    - {click: '﹡'}
-    - {click: '﹟'}
-    - {click: Keyboard_default, width: 17, key_text_size: "14", key_back_color: benter, key_text_color: tenter}
-    - {label: '中文', click: Keyboard_bqsy1, width: 16.5, key_text_size: "14", key_back_color: benter, key_text_color: tenter}
-    - {label: '英文', click: Keyboard_bqsy2, width: 16.5, key_text_size: "14", key_back_color: bgn, key_text_color: tgn}
-    - {label: '表情', click: Keyboard_bqsy3, width: 16.5, key_text_size: "14", key_back_color: bgn, key_text_color: tgn}
-    - {label: '颜文', click: Keyboard_bqsy4, width: 16.5, key_text_size: "14", key_back_color: bgn, key_text_color: tgn}
-    - {click: BackSpace, width: 17, key_text_size: "14", key_back_color: benter, key_text_color: tenter}
+    - {click: '°'}
+    - {click: '·'}
+    # 数学符号
+    - {click: '×'}
+    - {click: '÷'}
+    - {click: '±'}
+    - {click: '≠'}
+    - {click: '≈'}
+    - {click: '≤'}
+    - {click: '≥'}
+    - {click: '∞'}
+    - {click: '√'}
+    - {click: '∫'}
+    # 其他
+    - {click: '^'}
+    - {click: '~'}
+    - {click: '\'}
+    - {click: '|'}
+    - {click: '—'}
+    - {click: '_'}
+    - {click: '←'}
+    - {click: '↑'}
+    - {click: '→'}
+    - {click: '↓'}
+    # 底部功能栏
+    - {click: Keyboard_default, width: 12.5, key_back_color: bgn, key_text_color: tgn}
+    - {click: Keyboard_symbols, width: 12.5, key_back_color: bgn, key_text_color: tgn}
+    - {click: space1, width: 37.5, key_back_color: bkg, key_text_color: tkg}
+    - {label: '上页', click: Keyboard_bqfh1, width: 12.5, key_back_color: bgn, key_text_color: tgn}
+    - {click: BackSpace2, width: 12.5, key_back_color: bbs, key_text_color: tbs}
+    - {click: Return2, width: 12.5, key_back_color: benter, key_text_color: tenter}
 
   bqfh3:
     author: "风花絮"
-    name: 表情键3
+    name: 英文符号
     ascii_mode: 1
-    width: 20
-    height: *jpgd1
+    width: 10
+    horizontal_gap: 6
+    vertical_gap: 12
     keyboard_height: 204
     keyboard_height_land: 162
     keys:
-    - {click: ',', height: 26}
+    # 英文标点
+    - {click: ','}
     - {click: '.'}
     - {click: '?'}
     - {click: '!'}
-    - {label: '更多', click: Keyboard_symbols, width: 20, key_text_size: "14", key_back_color: bgn, key_text_color: tgn}
     - {click: ':'}
-    - {click: '/'}
-    - {click: '@'}
     - {click: ';'}
-    - {click: '…'}
-
-    - {click: '"'}
     - {click: "'"}
-    - {click: '~'}
-    - {click: '*'}
-    - {click: '&'}
-
-    - {click: '^'}
+    - {click: '"'}
+    - {click: '-'}
+    - {click: '_'}
+    # 符号
+    - {click: '@'}
+    - {click: '#'}
     - {click: '$'}
+    - {click: '%'}
+    - {click: '&'}
+    - {click: '*'}
+    - {click: '/'}
     - {click: '\'}
     - {click: '|'}
-    - {click: '#'}
-
-    - {click: '(){Left}', width: 10}
-    - {click: '<>{Left}', width: 10}
-    - {click: '{}{Left}', width: 10}
-    - {click: '[]{Left}', width: 10}
-    - {click: '`', width: 10}
-    - {click: '%', width: 10}
-    - {click: '+', width: 10}
-    - {click: '-', width: 10}
-    - {click: '=', width: 20}
-
-    - {click: Keyboard_default, width: 17, key_text_size: "14", key_back_color: benter, key_text_color: tenter}
-    - {label: '中文', click: Keyboard_bqsy1, width: 16.5, key_text_size: "14", key_back_color: bgn, key_text_color: tgn}
-    - {label: '英文', click: Keyboard_bqsy2, width: 16.5, key_text_size: "14", key_back_color: benter, key_text_color: tenter}
-    - {label: '表情', click: Keyboard_bqsy3, width: 16.5, key_text_size: "14", key_back_color: bgn, key_text_color: tgn}
-    - {label: '颜文', click: Keyboard_bqsy4, width: 16.5, key_text_size: "14", key_back_color: bgn, key_text_color: tgn}
-    - {click: BackSpace, width: 17, key_text_size: "14", key_back_color: benter, key_text_color: tenter}
+    - {click: '~'}
+    # 括号与运算符
+    - {click: '('}
+    - {click: ')'}
+    - {click: '['}
+    - {click: ']'}
+    - {click: '{'}
+    - {click: '}'}
+    - {click: '<'}
+    - {click: '>'}
+    - {click: '+'}
+    - {click: '='}
+    # 底部功能栏
+    - {click: Keyboard_default, width: 12.5, key_back_color: bgn, key_text_color: tgn}
+    - {click: Keyboard_symbols, width: 12.5, key_back_color: bgn, key_text_color: tgn}
+    - {click: space1, width: 37.5, key_back_color: bkg, key_text_color: tkg}
+    - {click: Keyboard_bqsy1, width: 12.5, key_back_color: bgn, key_text_color: tgn}
+    - {click: BackSpace2, width: 12.5, key_back_color: bbs, key_text_color: tbs}
+    - {click: Return2, width: 12.5, key_back_color: benter, key_text_color: tenter}
 
   kao_happy:
     name: 颜文字键盘-开心
