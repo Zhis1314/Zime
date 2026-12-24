@@ -15,6 +15,8 @@ import io.github.zhis.zime.daemon.launchOnReady
 import io.github.zhis.zime.data.SymbolHistory
 import io.github.zhis.zime.data.theme.ThemeScope
 import io.github.zhis.zime.data.theme.model.LiquidKeyboard
+import io.github.zhis.zime.ime.broadcast.EnterKeyDisplayDelegate
+import io.github.zhis.zime.ime.broadcast.InputBroadcastReceiver
 import io.github.zhis.zime.ime.core.TrimeInputMethodService
 import io.github.zhis.zime.ime.keyboard.CommonKeyboardActionListener
 import io.github.zhis.zime.ime.page.InputBarSpec
@@ -22,15 +24,20 @@ import io.github.zhis.zime.ime.page.InputNavigator
 import io.github.zhis.zime.ime.page.InputPage
 import io.github.zhis.zime.ime.page.InputRoute
 import io.github.zhis.zime.ime.page.PageRetention
+import io.github.zhis.zime.ime.popup.PopupDelegate
 import org.kodein.di.DI
 import org.kodein.di.instance
 
-class LiquidPage(di: DI) : InputPage(di) {
+class LiquidPage(di: DI) :
+    InputPage(di),
+    InputBroadcastReceiver {
     private val service: TrimeInputMethodService by instance()
     private val rime: RimeConnection by instance()
     private val scope: ThemeScope by instance()
     private val navigator: InputNavigator by instance()
     private val commonKeyboardActionListener: CommonKeyboardActionListener by instance()
+    private val popup: PopupDelegate by instance()
+    private val enterKeyDisplay: EnterKeyDisplayDelegate by instance()
 
     private lateinit var liquidLayout: LiquidLayout
     private val symbolHistory = SymbolHistory(180)
@@ -72,7 +79,7 @@ class LiquidPage(di: DI) : InputPage(di) {
     override val retention: PageRetention
         get() = PageRetention.Retained
 
-    override fun contentView(): View = LiquidLayout(context, scope, commonKeyboardActionListener).apply {
+    override fun contentView(): View = LiquidLayout(context, scope, commonKeyboardActionListener, service, popup, enterKeyDisplay).apply {
         liquidLayout = this
         tabsUi.apply {
             setTags(scope.theme.liquidKeyboard.getTagList())
@@ -90,6 +97,22 @@ class LiquidPage(di: DI) : InputPage(di) {
         showTitle = false,
         external = liquidLayout.tabsUi.root,
     )
+
+    override fun onShown() {
+        // The page is retained, so its fixed keys may be stale from a previous
+        // editor's enter-key action.
+        if (::liquidLayout.isInitialized) liquidLayout.invalidateAllKeys()
+    }
+
+    override fun onHidden() {
+        // Fixed-key previews live in the shared popup delegate. Drop them now
+        // so a main-keyboard key with the same index can't reuse that entry.
+        popup.dismissAll()
+    }
+
+    override fun onEnterKeyLabelUpdate(label: String) {
+        if (::liquidLayout.isInitialized) liquidLayout.invalidateAllKeys()
+    }
 
     override fun refreshColors() {
         if (::liquidLayout.isInitialized) liquidLayout.refreshColors()

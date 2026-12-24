@@ -197,6 +197,7 @@ class KeyboardPage(di: DI) :
         activeKeyboard?.let {
             it.lastAsciiMode = liveMode
             syncLinkedAsciiMode(it, liveMode)
+            it.setShiftHooked(false)
         }
     }
 
@@ -466,7 +467,7 @@ class KeyboardPage(di: DI) :
             }
         val keyView =
             if (action != null && isTemporaryInputAction(action)) {
-                session.view.getChildAt(selected) as? KeyView
+                session.view.getKeyView(selected)
             } else {
                 null
             }
@@ -493,7 +494,7 @@ class KeyboardPage(di: DI) :
 
     private fun setTemporaryKeyPressed(session: TemporaryKeyboardSession, index: Int, pressed: Boolean) {
         if (index < 0) return
-        (session.view.getChildAt(index) as? KeyView)?.setPressedState(pressed)
+        session.view.getKeyView(index)?.setPressedState(pressed)
     }
 
     private fun isTemporaryInputAction(action: KeyAction): Boolean =
@@ -572,6 +573,11 @@ class KeyboardPage(di: DI) :
     }
 
     override fun onStartInput(info: EditorInfo) {
+        // A focus change can reuse the current keyboard (switchKeyboard returns
+        // early for an unchanged ID), so detachCurrentView won't clear it here.
+        // Drop the arrow-hook flag explicitly, otherwise dispatchCapsState keeps
+        // returning early and suppresses auto-capitalization in the new editor.
+        activeKeyboard?.setShiftHooked(false)
         val targetKeyboard =
             when (info.imeOptions and EditorInfo.IME_FLAG_FORCE_ASCII) {
                 EditorInfo.IME_FLAG_FORCE_ASCII -> ".ascii"
@@ -619,8 +625,11 @@ class KeyboardPage(di: DI) :
     }
 
     private fun dispatchCapsState(setShift: (Boolean, Boolean) -> Unit) {
+        // Keep the Shift state that hook_shift_arrow preserved while the
+        // arrow-key driven selection update is being applied. The flag is
+        // consumed by onSelectionUpdate, so it cannot linger past that update.
+        if (activeKeyboard?.isShiftHooked == true) return
         val status = rime.run { statusCached }
-        // TODO: 启用自动首句大写后，点击方向键时，保持Shift锁定状态功能将无法生效
         if (theme.style.autoCaps == true && status.isAsciiMode && currentKeyboardView?.isCapsOn == false) {
             setShift(false, cursorCapsMode != 0)
         }
@@ -638,6 +647,14 @@ class KeyboardPage(di: DI) :
         start: Int,
         end: Int,
     ) {
+        val keyboard = activeKeyboard
+        if (keyboard?.isShiftHooked == true) {
+            // The hook exists only for the selection update caused by a
+            // Shift+arrow key. Consume it here so later, unrelated cursor
+            // moves still get normal auto-capitalization handling.
+            keyboard.setShiftHooked(false)
+            return
+        }
         dispatchCapsState { on, shifted ->
             activeKeyboard?.setShifted(on, shifted)?.let { if (it) currentKeyboardView?.invalidateAllKeys() }
         }

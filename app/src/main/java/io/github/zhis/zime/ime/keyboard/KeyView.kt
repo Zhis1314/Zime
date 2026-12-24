@@ -33,7 +33,7 @@ class KeyView(
     private val theme: Theme,
     private val key: Key,
     private val keyboard: Keyboard,
-    private val keyboardView: KeyboardView,
+    private val keyboardView: KeyViewHost,
     private val keyboardActionListener: KeyboardActionListener,
 ) : GestureFrame(context) {
 
@@ -44,6 +44,10 @@ class KeyView(
         get() = keyboardView.popup
 
     private val deletedTextBuffer = ArrayDeque<String>()
+
+    // The Android view id is only a view identifier; popup/combo bookkeeping
+    // needs the key's index within its keyboard, which is tracked separately.
+    private val keyIndex: Int get() = key.index
 
     private val holdKeyboardId = key.longClick?.takeIf { it.isHoldKeyboard }?.select ?: ""
     private var holdKeyboardActive = false
@@ -93,7 +97,7 @@ class KeyView(
         hasPopup = key.popup.isNotEmpty()
 
         onPress = {
-            if (keyboard.firstPressedKeyIndex == -1) keyboard.firstPressedKeyIndex = id
+            if (keyboard.firstPressedKeyIndex == -1) keyboard.firstPressedKeyIndex = keyIndex
             keyboardView.setTouchpadActive(false)
             setPressedState(true)
             key.getCode(KeyBehavior.CLICK).let { keyboardActionListener.onPress(it) }
@@ -112,10 +116,10 @@ class KeyView(
                 dismissPopupPreview()
             } else if (isFromLongPress) {
                 if (hasPopup) {
-                    val triggerAction = PopupAction.TriggerAction(id)
+                    val triggerAction = PopupAction.TriggerAction(keyIndex)
                     popup.listener.onPopupAction(triggerAction)
                     triggerAction.outAction?.let { action ->
-                        keyboardActionListener.onAction(theme.resolveAction(action))
+                        keyboardActionListener.onAction(theme.resolveAction(action), keyboard)
                         dismissPopupPreview()
                     }
                     setPressedState(false)
@@ -126,7 +130,7 @@ class KeyView(
                 when (behavior) {
                     KeyBehavior.CLICK -> {
                         val pressedIdx = keyboard.firstPressedKeyIndex
-                        val actionBehavior = if (pressedIdx != -1 && pressedIdx != id) KeyBehavior.COMBO else behavior
+                        val actionBehavior = if (pressedIdx != -1 && pressedIdx != keyIndex) KeyBehavior.COMBO else behavior
                         key.getAction(actionBehavior)?.let { processKeyAction(it, actionBehavior) }
                     }
 
@@ -141,7 +145,7 @@ class KeyView(
                 setPressedState(false)
                 dismissPopupPreview()
             }
-            if (keyboard.firstPressedKeyIndex == id) keyboard.firstPressedKeyIndex = -1
+            if (keyboard.firstPressedKeyIndex == keyIndex) keyboard.firstPressedKeyIndex = -1
         }
 
         onSwipe = { direction ->
@@ -153,11 +157,11 @@ class KeyView(
             if (isSlideCursor && keyboardView.touchpadActive) {
                 if (deltaX != 0) {
                     val action = theme.resolveAction(if (deltaX > 0) "Right" else "Left")
-                    repeat(abs(deltaX)) { keyboardActionListener.onAction(action) }
+                    repeat(abs(deltaX)) { keyboardActionListener.onAction(action, keyboard) }
                 }
                 if (deltaY != 0) {
                     val action = theme.resolveAction(if (deltaY > 0) "Down" else "Up")
-                    repeat(abs(deltaY)) { keyboardActionListener.onAction(action) }
+                    repeat(abs(deltaY)) { keyboardActionListener.onAction(action, keyboard) }
                 }
             } else if (isSlideDelete) {
                 val ic = service.currentInputConnection
@@ -205,7 +209,7 @@ class KeyView(
                     keyboardView.updateTemporaryKeyboardSelection(holdLocation[0] + x, holdLocation[1] + y)
                 }
             } else if (isLongPress && hasPopup) {
-                popup.listener.onPopupAction(PopupAction.ChangeFocusAction(id, x, y))
+                popup.listener.onPopupAction(PopupAction.ChangeFocusAction(keyIndex, x, y))
             }
         }
 
@@ -239,6 +243,7 @@ class KeyView(
 
     private fun processKeyAction(action: KeyAction, behavior: KeyBehavior) {
         if (action.isModifierKey) {
+            keyboard.setShiftHooked(false)
             keyboard.clickModifierKey(
                 action.isShiftLock xor (behavior == KeyBehavior.LONG_CLICK),
                 action.modifierKeyOnMask,
@@ -247,7 +252,7 @@ class KeyView(
             return
         }
 
-        keyboardActionListener.onAction(action)
+        keyboardActionListener.onAction(action, keyboard)
 
         val hookArrow = if (keyboardView.hookShiftArrow) {
             when (action.code) {
@@ -259,7 +264,11 @@ class KeyView(
             false
         }
 
-        if (!hookArrow) {
+        if (hookArrow) {
+            // Keep Shift across the selection update caused by the arrow key.
+            keyboard.setShiftHooked(keyboard.isShifted)
+        } else {
+            keyboard.setShiftHooked(false)
             if (keyboard.refreshModifier()) {
                 keyboardView.invalidateAllKeys()
             }
@@ -271,7 +280,7 @@ class KeyView(
         if (popupKeys.isEmpty()) return
 
         popup.listener.onPopupAction(
-            PopupAction.ShowKeyboardAction(id, popupKeys, popupBounds()),
+            PopupAction.ShowKeyboardAction(keyIndex, popupKeys, popupBounds()),
         )
     }
 
@@ -288,7 +297,7 @@ class KeyView(
             } else {
                 String(Character.toChars(previewText.codePointAt(0)))
             }
-            popup.listener.onPopupAction(PopupAction.PreviewAction(id, context, popupBounds()))
+            popup.listener.onPopupAction(PopupAction.PreviewAction(keyIndex, context, popupBounds()))
         }
     }
 
@@ -332,7 +341,7 @@ class KeyView(
 
     private fun dismissPopupPreview() {
         popup.listener.onPopupAction(
-            PopupAction.DismissAction(id),
+            PopupAction.DismissAction(keyIndex),
         )
         dismissKeyFeedback()
     }
