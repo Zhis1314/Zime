@@ -118,6 +118,18 @@ class ThemeGoldenTest :
                     theme.presetKeyboards.getValue("bqfh1").keys.first().click shouldBe KeyActionToken.Plain("，")
                 }
 
+                Then("the emoji keyboards match the 26-key keyboard height") {
+                    val default = theme.presetKeyboards.getValue("default")
+                    val emojiKeyboards = theme.presetKeyboards.filterKeys {
+                        it.startsWith("bq") && !it.startsWith("bqfh")
+                    }
+                    emojiKeyboards shouldContainKey "bqrw1"
+                    emojiKeyboards.values.forEach { keyboard ->
+                        keyboard.keyboardHeight shouldBe default.keyboardHeight
+                        keyboard.keyboardHeightLand shouldBe default.keyboardHeightLand
+                    }
+                }
+
                 Then("the two color schemes are the day/night pair") {
                     theme.presetColorSchemes.size shouldBe 2
                     val defaultScheme = theme.presetColorSchemes.getValue("default")

@@ -658,6 +658,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: benter, key_text_color: tenter}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -722,6 +724,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: benter, key_text_color: tenter}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -786,6 +790,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: benter, key_text_color: tenter}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -850,6 +856,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: benter, key_text_color: tenter}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -914,6 +922,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: benter, key_text_color: tenter}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -978,6 +988,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: benter, key_text_color: tenter}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -1042,6 +1054,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -1106,6 +1120,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -1170,6 +1186,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -1234,6 +1252,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -1298,6 +1318,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -1362,6 +1384,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -1426,6 +1450,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -1490,6 +1516,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -1554,6 +1582,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -1618,6 +1648,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -1682,6 +1714,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -1746,6 +1780,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -1810,6 +1846,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -1874,6 +1912,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -1938,6 +1978,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: benter, key_text_color: tenter}
@@ -2002,6 +2044,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: benter, key_text_color: tenter}
@@ -2066,6 +2110,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: benter, key_text_color: tenter}
@@ -2130,6 +2176,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -2194,6 +2242,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -2258,6 +2308,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -2322,6 +2374,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -2386,6 +2440,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -2450,6 +2506,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -2514,6 +2572,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -2578,6 +2638,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 34, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -2642,6 +2704,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -2706,6 +2770,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}
@@ -2770,6 +2836,8 @@ preset_keyboards:
     ascii_mode: 0
     width: 10
     height: *jpgd1
+    keyboard_height: 204
+    keyboard_height_land: 162
     keys:
     - {label: '🙂', click: Keyboard_bqrw1, height: 26, key_back_color: bgn, key_text_color: tgn}
     - {label: '🌼', click: Keyboard_bqhc1, key_back_color: bgn, key_text_color: tgn}

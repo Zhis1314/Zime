@@ -42,6 +42,10 @@ class KeyboardView(
     internal val hideKeySymbol: Boolean by AppPrefs.defaultInstance().keyboard.hideKeySymbol
     internal val hideKeyHint: Boolean by AppPrefs.defaultInstance().keyboard.hideKeyHint
 
+    /** 触摸板模式下所有键帽只保留背景，不绘制文字和符号。 */
+    var touchpadActive = false
+        private set
+
     /** 26 键中英全键盘使用按键气泡反馈，优先于主题的按键提示。 */
     internal val showKeyFeedback: Boolean get() = keyboard.showKeyFeedback
 
@@ -95,6 +99,12 @@ class KeyboardView(
 
     fun invalidateAllKeys() {
         children.forEach { it.invalidate() }
+    }
+
+    fun setTouchpadActive(active: Boolean) {
+        if (touchpadActive == active) return
+        touchpadActive = active
+        invalidateAllKeys()
     }
 
     fun invalidateKeyByIndex(index: Int) {

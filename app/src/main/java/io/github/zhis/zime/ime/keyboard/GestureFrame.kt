@@ -145,11 +145,12 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
                 }
 
                 if (isSlideCursor && isLongPressed && onSlide != null && slideStepSize > 0) {
-                    val stepX = getNStep(trackpadLastX, x, slideStepSize.toFloat())
-                    val stepY = getNStep(trackpadLastY, y, slideStepSize.toFloat())
+                    val step = slideStepSize * TOUCHPAD_STEP_MULTIPLIER
+                    val stepX = getNStep(trackpadLastX, x, step)
+                    val stepY = getNStep(trackpadLastY, y, step)
                     if (stepX != 0 || stepY != 0) {
-                        trackpadLastX += stepX * slideStepSize
-                        trackpadLastY += stepY * slideStepSize
+                        trackpadLastX += stepX * step
+                        trackpadLastY += stepY * step
                         onSlide?.invoke(stepX, stepY, x, y)
                     }
                 }
@@ -342,6 +343,9 @@ open class GestureFrame(context: Context) : FrameLayout(context) {
     }
 
     companion object {
+        /** 触摸板需要更大的移动距离才移动一格光标，避免过于灵敏。 */
+        private const val TOUCHPAD_STEP_MULTIPLIER = 2f
+
         private val swipeTravel by AppPrefs.defaultInstance().keyboard.swipeTravel
         private val swipeVelocity by AppPrefs.defaultInstance().keyboard.swipeVelocity
         private val longPressTimeout by AppPrefs.defaultInstance().keyboard.longPressTimeout
