@@ -168,6 +168,18 @@ class Rime :
         restoreRequestedSession()
     }
 
+    override suspend fun <T> withSessionsReleased(block: () -> T): T = lock.withLock {
+        withRimeContext {
+            releaseRimeSessions()
+            onSessionsDropped()
+            try {
+                block()
+            } finally {
+                restoreRequestedSession()
+            }
+        }
+    }
+
     override suspend fun syncUserData(): Boolean = lock.withLock {
         UserDataManager.sync()
         // RimeSyncUserData schedules maintenance asynchronously and returns once the
@@ -677,6 +689,9 @@ class Rime :
             fileName: String,
             versionKey: String,
         ): Boolean
+
+        @JvmStatic
+        external fun releaseRimeSessions()
 
         @JvmStatic
         external fun syncRimeUserData(): Boolean

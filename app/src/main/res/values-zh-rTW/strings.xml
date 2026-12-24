@@ -231,6 +231,9 @@
     <string name="max_span_count">每行最大候選詞數</string>
     <string name="max_span_count_landscape">每行最大候選詞數（橫屏）</string>
     <string name="user_dictionary">使用者詞典</string>
+    <string name="view_entries">查看詞庫</string>
+    <string name="search">搜尋</string>
+    <string name="no_entries">暫無詞條</string>
     <plurals name="exported_n_entries">
         <item quantity="other">已匯出 %1$d 個詞條</item>
     </plurals>

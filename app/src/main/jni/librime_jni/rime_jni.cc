@@ -212,6 +212,11 @@ class Rime {
     return rime->sync_user_data();
   }
 
+  void releaseSessions() {
+    pool_.releaseAll();
+    rime->cleanup_all_sessions();
+  }
+
   // session pool
 
   int activateSession(std::string_view app) {
@@ -303,6 +308,12 @@ Java_io_github_zhis_zime_core_Rime_deployRimeConfigFile(JNIEnv* env,
                                                      jstring version_key) {
   return Rime::Instance().deployConfigFile(*CString(env, file_name),
                                            *CString(env, version_key));
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_io_github_zhis_zime_core_Rime_releaseRimeSessions(JNIEnv* env,
+                                                    jclass /* thiz */) {
+  Rime::Instance().releaseSessions();
 }
 
 extern "C" JNIEXPORT jboolean JNICALL

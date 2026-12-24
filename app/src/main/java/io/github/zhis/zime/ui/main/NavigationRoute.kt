@@ -18,6 +18,7 @@ import io.github.zhis.zime.ui.main.settings.KeyboardSettingsFragment
 import io.github.zhis.zime.ui.main.settings.ProfileSettingsFragment
 import io.github.zhis.zime.ui.main.settings.schema.SchemaListFragment
 import io.github.zhis.zime.ui.main.settings.theme.ThemeSettingsFragment
+import io.github.zhis.zime.ui.main.settings.userdict.UserDictEntriesFragment
 import io.github.zhis.zime.ui.main.settings.userdict.UserDictionaryFragment
 import kotlinx.parcelize.Parcelize
 import kotlinx.serialization.Serializable
@@ -33,6 +34,9 @@ sealed class NavigationRoute : Parcelable {
 
     @Serializable
     data object UserDict : NavigationRoute()
+
+    @Serializable
+    data class UserDictEntries(val dictName: String) : NavigationRoute()
 
     @Serializable
     data object Profile : NavigationRoute()
@@ -77,6 +81,9 @@ sealed class NavigationRoute : Parcelable {
             }
             fragment<UserDictionaryFragment, UserDict> {
                 label = ctx.getString(R.string.user_dictionary)
+            }
+            fragment<UserDictEntriesFragment, UserDictEntries> {
+                label = ctx.getString(R.string.view_entries)
             }
             fragment<ProfileSettingsFragment, Profile> {
                 label = ctx.getString(R.string.profile)

@@ -236,6 +236,9 @@
     <string name="max_span_count">Maximum candidates per row</string>
     <string name="max_span_count_landscape">Maximum candidates per row (landscape)</string>
     <string name="user_dictionary">User dictionary</string>
+    <string name="view_entries">View entries</string>
+    <string name="search">Search</string>
+    <string name="no_entries">No entries</string>
     <string name="import_">Import</string>
     <string name="import_error">Import error</string>
     <plurals name="import_n_entries">

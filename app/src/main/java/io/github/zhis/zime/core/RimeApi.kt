@@ -60,6 +60,13 @@ interface RimeApi {
 
     suspend fun syncUserData(): Boolean
 
+    /**
+     * Runs [block] after releasing all librime sessions, so user dictionaries
+     * are closed and can be opened by [io.github.zhis.zime.data.userdict.UserDictManager].
+     * The requested session is restored afterwards.
+     */
+    suspend fun <T> withSessionsReleased(block: () -> T): T
+
     suspend fun processKey(
         value: Int,
         modifiers: UInt = 0u,

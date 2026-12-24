@@ -11,11 +11,16 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupMenu
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import io.github.zhis.zime.R
 import io.github.zhis.zime.data.userdict.UserDictManager
+import io.github.zhis.zime.ui.main.MainViewModel
+import io.github.zhis.zime.ui.main.NavigationRoute
 import io.github.zhis.zime.util.importErrorDialog
 import io.github.zhis.zime.util.item
+import io.github.zhis.zime.util.navigateWithAnim
 import io.github.zhis.zime.util.toast
 import io.github.whiredplanck.storageaccess.StorageAccess
 import io.github.whiredplanck.storageaccess.StorageDocument
@@ -24,6 +29,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class UserDictionaryFragment : Fragment() {
+    private val viewModel: MainViewModel by activityViewModels()
+
     private val storageAccess = StorageAccess(this)
 
     private var popupMenu: PopupMenu? = null
@@ -40,10 +47,15 @@ class UserDictionaryFragment : Fragment() {
             setOnClickListener {
                 val popup = PopupMenu(requireContext(), this)
                 val menu = popup.menu
+                menu.item(R.string.view_entries) {
+                    findNavController().navigateWithAnim(
+                        NavigationRoute.UserDictEntries(dictName),
+                    )
+                }
                 menu.item(R.string.backup) {
                     lifecycleScope.launch {
-                        val success = withContext(Dispatchers.IO) {
-                            UserDictManager.backupUserDict(dictName)
+                        val success = viewModel.rime.runOnReady {
+                            UserDictManager.backupUserDict(this, dictName)
                         }
                         if (success) {
                             ui.showSnackBar(
@@ -75,7 +87,9 @@ class UserDictionaryFragment : Fragment() {
                             val count = withContext(Dispatchers.IO) {
                                 StorageAccess.writeFile(doc.uri) {
                                     it.buffered().use { outs ->
-                                        UserDictManager.exportUserDict(outs, dictName, doc.name)
+                                        viewModel.rime.runOnReady {
+                                            UserDictManager.exportUserDict(this, outs, dictName, doc.name)
+                                        }
                                     }
                                 }
                             }.getOrThrow()
@@ -120,8 +134,12 @@ class UserDictionaryFragment : Fragment() {
         lifecycleScope.launch {
             try {
                 if (merge) {
-                    val result = StorageAccess.readFile(doc.uri) { ins ->
-                        UserDictManager.restoreUserDict(ins, doc.name)
+                    val result = withContext(Dispatchers.IO) {
+                        StorageAccess.readFile(doc.uri) { ins ->
+                            viewModel.rime.runOnReady {
+                                UserDictManager.restoreUserDict(this, ins, doc.name)
+                            }
+                        }
                     }
                     if (result.isSuccess) {
                         ui.showSnackBar(ctx.getString(R.string.restored_from_x, doc.name))
@@ -130,9 +148,13 @@ class UserDictionaryFragment : Fragment() {
                 } else {
                     val dictName = beingImported ?: return@launch
                     beingImported = null
-                    val count = StorageAccess.readFile(doc.uri) { ins ->
-                        UserDictManager.importUserDict(ins, dictName, doc.name)
-                            .getOrThrow()
+                    val count = withContext(Dispatchers.IO) {
+                        StorageAccess.readFile(doc.uri) { ins ->
+                            viewModel.rime.runOnReady {
+                                UserDictManager.importUserDict(this, ins, dictName, doc.name)
+                                    .getOrThrow()
+                            }
+                        }
                     }
                     ui.showSnackBar(
                         ctx.resources.getQuantityString(
